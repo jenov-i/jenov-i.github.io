@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NetCalc — Calculateur CIDR &amp; planificateur VLSM | DANDOU Jenovi</title>
+  <meta name="description" content="NetCalc : calculateur IPv4/CIDR, planificateur VLSM et convertisseur de masques. Outil autonome, sans dépendance, par DANDOU Jenovi.">
+  <meta name="theme-color" content="#05070b">
+  <meta name="color-scheme" content="dark">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="netcalc.css?v=20261120-1">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../../index.html#projects" aria-label="JD — ~/labs/netcalc$ — Retour au portfolio" data-i18n-aria="nav.home">
+        <span class="brand-mark">JD</span>
+        <span class="brand-text mono">~/labs/netcalc<span class="accent">$</span></span>
+      </a>
+      <div class="top-actions">
+        <button class="lang-toggle mono" id="lang-toggle" type="button" aria-label="FR / EN — Switch to English">
+          <span class="lang-fr is-active">FR</span><span class="sep">/</span><span class="lang-en">EN</span>
+        </button>
+        <a class="back-link mono" href="../../index.html#projects">
+          <span aria-hidden="true">←</span> <span data-i18n="nav.back">Portfolio</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="kicker mono">// lab_2026 <span class="dim">·</span> <span data-i18n="hero.kicker">outil réseau autonome</span></p>
+      <h1>Net<span>Calc</span></h1>
+      <p class="lead" data-i18n="hero.lead">
+        Calculs IPv4 fiables et plan d’adressage VLSM, directement dans le navigateur.
+        Zéro dépendance, zéro serveur : idéal pour préparer un lab ou un déploiement.
+      </p>
+      <ul class="hero-tags mono">
+        <li>IPv4 / CIDR</li>
+        <li>VLSM</li>
+        <li data-i18n="hero.tag2">Masques</li>
+        <li data-i18n="hero.tag3">0 dépendance</li>
+      </ul>
+    </section>
+
+    <div class="tabs" role="tablist" aria-label="Outils NetCalc" data-i18n-aria="a11y.tabs">
+      <button class="tab is-active mono" id="tab-calc" type="button" role="tab" aria-selected="true" aria-controls="panel-calc" data-tab="calc">
+        <span class="tab-num">01</span> <span data-i18n="tabs.calc">Calculateur CIDR</span>
+      </button>
+      <button class="tab mono" id="tab-vlsm" type="button" role="tab" aria-selected="false" aria-controls="panel-vlsm" data-tab="vlsm" tabindex="-1">
+        <span class="tab-num">02</span> <span data-i18n="tabs.vlsm">Planificateur VLSM</span>
+      </button>
+      <button class="tab mono" id="tab-convert" type="button" role="tab" aria-selected="false" aria-controls="panel-convert" data-tab="convert" tabindex="-1">
+        <span class="tab-num">03</span> <span data-i18n="tabs.convert">Convertisseur</span>
+      </button>
+    </div>
+
+    <!-- ========== CIDR ========== -->
+    <section class="panel" id="panel-calc" role="tabpanel" aria-labelledby="tab-calc">
+      <div class="tool-card">
+        <div class="terminal-bar">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="terminal-title mono">cidr --analyze</span>
+        </div>
+        <div class="tool-body">
+          <label class="field" for="cidr-input">
+            <span class="field-label mono" data-i18n="calc.input">Adresse IP / préfixe</span>
+            <div class="input-row">
+              <input id="cidr-input" class="mono" type="text" inputmode="text" autocomplete="off" spellcheck="false"
+                     value="192.168.10.42/24" placeholder="192.168.10.42/24"
+                     data-i18n-placeholder="calc.placeholder" aria-describedby="cidr-error">
+              <button class="btn btn-ghost btn-sm" id="cidr-clear" type="button" data-i18n="calc.clear">Effacer</button>
+            </div>
+          </label>
+
+          <div class="examples">
+            <span class="dim mono" data-i18n="calc.examples">Exemples :</span>
+            <button class="chip mono" type="button" data-cidr="192.168.1.0/24">192.168.1.0/24</button>
+            <button class="chip mono" type="button" data-cidr="10.0.0.0/8">10.0.0.0/8</button>
+            <button class="chip mono" type="button" data-cidr="172.16.5.10/28">172.16.5.10/28</button>
+            <button class="chip mono" type="button" data-cidr="192.168.100.50/30">192.168.100.50/30</button>
+            <button class="chip mono" type="button" data-cidr="10.10.10.10/31">10.10.10.10/31</button>
+          </div>
+
+          <p class="error mono" id="cidr-error" role="alert" hidden data-i18n="calc.error">
+            Adresse invalide. Format attendu : a.b.c.d/0-32.
+          </p>
+
+          <div id="cidr-results" class="results" hidden>
+            <div class="network-highlight">
+              <span class="mini-label mono" data-i18n="calc.network">Adresse réseau</span>
+              <strong class="mono" id="r-network">—</strong>
+              <span class="network-cidr mono" id="r-network-cidr">—</span>
+            </div>
+
+            <div class="result-grid">
+              <div class="result-cell">
+                <span class="mini-label mono" data-i18n="calc.broadcast">Broadcast</span>
+                <span class="mono" id="r-broadcast">—</span>
+              </div>
+              <div class="result-cell">
+                <span class="mini-label mono" data-i18n="calc.mask">Masque de sous-réseau</span>
+                <span class="mono" id="r-mask">—</span>
+              </div>
+              <div class="result-cell">
+                <span class="mini-label mono" data-i18n="calc.wildcard">Masque générique</span>
+                <span class="mono" id="r-wildcard">—</span>
+              </div>
+              <div class="result-cell">
+                <span class="mini-label mono" data-i18n="calc.range">Plage utilisable</span>
+                <span class="mono" id="r-range">—</span>
+              </div>
+              <div class="result-cell">
+                <span class="mini-label mono" data-i18n="calc.hosts">Hôtes utilisables</span>
+                <span class="mono" id="r-hosts">—</span>
+              </div>
+              <div class="result-cell">
+                <span class="mini-label mono" data-i18n="calc.total">Adresses totales</span>
+                <span class="mono" id="r-total">—</span>
+              </div>
+              <div class="result-cell">
+                <span class="mini-label mono" data-i18n="calc.type">Type d’adresse</span>
+                <span class="mono" id="r-type">—</span>
+              </div>
+              <div class="result-cell">
+                <span class="mini-label mono" data-i18n="calc.prefix">Préfixe</span>
+                <span class="mono" id="r-prefix">—</span>
+              </div>
+            </div>
+
+            <div class="bits-block">
+              <div class="bits-head mono">
+                <span><span class="accent" data-i18n="calc.bits.network">bits réseau</span> <span id="bits-net-count">—</span></span>
+                <span><span class="cyan" data-i18n="calc.bits.host">bits hôte</span> <span id="bits-host-count">—</span></span>
+              </div>
+              <div class="bits-bar" aria-hidden="true">
+                <span class="bits-network" id="bits-network"></span>
+                <span class="bits-host" id="bits-host"></span>
+              </div>
+              <div class="binary-grid">
+                <div>
+                  <span class="mini-label mono" data-i18n="calc.binary.ip">Adresse</span>
+                  <code class="mono" id="r-binary-ip">—</code>
+                </div>
+                <div>
+                  <span class="mini-label mono" data-i18n="calc.binary.mask">Masque</span>
+                  <code class="mono" id="r-binary-mask">—</code>
+                </div>
+              </div>
+            </div>
+
+            <p class="note mono" id="r-note" hidden></p>
+
+            <div class="result-actions">
+              <button class="btn btn-ghost btn-sm" id="cidr-copy" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M9 9h10v12H9zM5 15H3V3h12v2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                <span data-i18n="calc.copy">Copier le rapport</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== VLSM ========== -->
+    <section class="panel" id="panel-vlsm" role="tabpanel" aria-labelledby="tab-vlsm" hidden>
+      <div class="tool-card">
+        <div class="terminal-bar">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="terminal-title mono">vlsm --plan</span>
+        </div>
+        <div class="tool-body">
+          <div class="vlsm-top">
+            <label class="field" for="vlsm-base">
+              <span class="field-label mono" data-i18n="vlsm.base">Réseau de base</span>
+              <input id="vlsm-base" class="mono" type="text" autocomplete="off" spellcheck="false"
+                     value="10.10.0.0/24" placeholder="10.10.0.0/24">
+            </label>
+            <div class="vlsm-actions">
+              <button class="btn btn-ghost btn-sm" id="vlsm-add" type="button" data-i18n="vlsm.add">+ Ajouter un sous-réseau</button>
+              <button class="btn btn-text btn-sm" id="vlsm-preset" type="button" data-i18n="vlsm.preset">Exemple PME /22</button>
+              <button class="btn btn-text btn-sm" id="vlsm-reset" type="button" data-i18n="vlsm.reset">Réinitialiser</button>
+            </div>
+          </div>
+
+          <p class="note mono" id="vlsm-normalized" hidden></p>
+
+          <div class="vlsm-rows-head mono" aria-hidden="true">
+            <span data-i18n="vlsm.name">Nom du sous-réseau</span>
+            <span data-i18n="vlsm.hosts">Hôtes requis</span>
+            <span></span>
+          </div>
+          <div class="vlsm-rows" id="vlsm-rows"></div>
+
+          <p class="error mono" id="vlsm-error" role="alert" hidden></p>
+
+          <div class="summary" id="vlsm-summary">
+            <div class="summary-cell">
+              <span class="mini-label mono" data-i18n="vlsm.summary.base">Réseau de base</span>
+              <span class="mono" id="s-base">—</span>
+            </div>
+            <div class="summary-cell">
+              <span class="mini-label mono" data-i18n="vlsm.summary.capacity">Capacité totale</span>
+              <span class="mono" id="s-capacity">—</span>
+            </div>
+            <div class="summary-cell">
+              <span class="mini-label mono" data-i18n="vlsm.summary.used">Adresses allouées</span>
+              <span class="mono" id="s-used">—</span>
+            </div>
+            <div class="summary-cell">
+              <span class="mini-label mono" data-i18n="vlsm.summary.free">Adresses restantes</span>
+              <span class="mono" id="s-free">—</span>
+            </div>
+            <div class="summary-cell">
+              <span class="mini-label mono" data-i18n="vlsm.summary.rate">Taux d’occupation</span>
+              <span class="mono" id="s-rate">—</span>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="plan-table">
+              <thead>
+                <tr>
+                  <th data-i18n="vlsm.table.name">Sous-réseau</th>
+                  <th data-i18n="vlsm.table.need">Hôtes demandés</th>
+                  <th data-i18n="vlsm.table.cidr">CIDR</th>
+                  <th data-i18n="vlsm.table.mask">Masque</th>
+                  <th data-i18n="vlsm.table.network">Adresse réseau</th>
+                  <th data-i18n="vlsm.table.range">Plage utilisable</th>
+                  <th data-i18n="vlsm.table.broadcast">Broadcast</th>
+                  <th data-i18n="vlsm.table.capacity">Capacité</th>
+                  <th data-i18n="vlsm.table.loss">Perte</th>
+                </tr>
+              </thead>
+              <tbody id="vlsm-table-body"></tbody>
+            </table>
+          </div>
+
+          <div class="result-actions">
+            <button class="btn btn-ghost btn-sm" id="vlsm-copy" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M9 9h10v12H9zM5 15H3V3h12v2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+              <span data-i18n="vlsm.copy">Copier le plan (CSV)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CONVERT ========== -->
+    <section class="panel" id="panel-convert" role="tabpanel" aria-labelledby="tab-convert" hidden>
+      <div class="convert-grid">
+        <div class="tool-card">
+          <div class="terminal-bar">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="terminal-title mono">mask --convert</span>
+          </div>
+          <div class="tool-body">
+            <label class="field" for="mask-input">
+              <span class="field-label mono" data-i18n="conv.mask.input">Masque ou préfixe</span>
+              <input id="mask-input" class="mono" type="text" autocomplete="off" spellcheck="false"
+                     value="255.255.255.0" placeholder="255.255.255.0 ou /24"
+                     data-i18n-placeholder="conv.mask.placeholder">
+            </label>
+            <p class="error mono" id="mask-error" role="alert" hidden data-i18n="conv.invalid">Valeur invalide.</p>
+            <div class="result-grid small">
+              <div class="result-cell">
+                <span class="mini-label mono" data-i18n="conv.mask.cidr">Préfixe CIDR</span>
+                <span class="mono" id="c-prefix">—</span>
+              </div>
+              <div class="result-cell">
+                <span class="mini-label mono" data-i18n="conv.mask.mask">Masque décimal</span>
+                <span class="mono" id="c-mask">—</span>
+              </div>
+              <div class="result-cell">
+                <span class="mini-label mono" data-i18n="conv.mask.wildcard">Masque générique</span>
+                <span class="mono" id="c-wildcard">—</span>
+              </div>
+              <div class="result-cell">
+                <span class="mini-label mono" data-i18n="conv.mask.binary">Binaire</span>
+                <span class="mono" id="c-binary">—</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tool-card">
+          <div class="terminal-bar">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="terminal-title mono">ip --formats</span>
+          </div>
+          <div class="tool-body">
+            <label class="field" for="ip-input">
+              <span class="field-label mono" data-i18n="conv.ip.input">Adresse IPv4</span>
+              <input id="ip-input" class="mono" type="text" autocomplete="off" spellcheck="false"
+                     value="192.168.1.10" placeholder="192.168.1.10">
+            </label>
+            <p class="error mono" id="ip-error" role="alert" hidden data-i18n="conv.invalid">Valeur invalide.</p>
+            <div class="result-grid small">
+              <div class="result-cell">
+                <span class="mini-label mono" data-i18n="conv.ip.decimal">Entier 32 bits</span>
+                <span class="mono" id="i-decimal">—</span>
+              </div>
+              <div class="result-cell">
+                <span class="mini-label mono" data-i18n="conv.ip.hex">Hexadécimal</span>
+                <span class="mono" id="i-hex">—</span>
+              </div>
+              <div class="result-cell full">
+                <span class="mini-label mono" data-i18n="conv.ip.binary">Binaire</span>
+                <span class="mono" id="i-binary">—</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="convert-note mono" data-i18n="conv.note">
+        Tous les calculs sont effectués localement dans votre navigateur. Aucune donnée n’est envoyée.
+      </p>
+    </section>
+
+    <section class="lab-note">
+      <p class="mono"><span class="accent">$</span> <span data-i18n="footer.note">Outil autonome — aucun serveur, aucune dépendance.</span></p>
+      <a class="mono" href="../../index.html#projects">← <span data-i18n="footer.back">Retour à la fiche projet</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="mono">NetCalc <span class="dim">·</span> <span data-i18n="footer.built">développé par DANDOU Jenovi</span></p>
+      <p class="mono dim" data-i18n="footer.tech">HTML · CSS · JavaScript vanilla</p>
+    </div>
+  </footer>
+
+  <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
+  <script src="netcalc.js?v=20261120-1"></script>
+</body>
+</html>

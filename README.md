@@ -15,8 +15,9 @@ téléchargement du CV et formulaire de contact via le client mail.
 
 - Hero animé avec topologie réseau dessinée en `<canvas>` (respecte `prefers-reduced-motion`).
 - Bascule **FR / EN** instantanée, mémorisée dans `localStorage`.
-- 14 projets filtrables par domaine (sécurité, réseaux, systèmes, dev & services).
-- Modales de fiches projets : contexte, missions, résultat, stack.
+- 15 projets filtrables par domaine (sécurité, réseaux, systèmes, dev & services).
+- Modales de fiches projets : contexte, missions, résultat, stack, lien vers la démo.
+- **Labs en ligne** : NetCalc, calculateur CIDR + planificateur VLSM (démo réelle, hors fiche).
 - Timeline expérience / formation, certifications.
 - CV PDF téléchargeable, coordonnées copiables, formulaire `mailto:` prérempli.
 - Responsive, accessible (navigation clavier, focus visible, skip link), SEO + Open Graph.
@@ -49,6 +50,11 @@ python3 -m http.server 8000
 │   │   ├── og-image.jpg        # image de partage 1200×630
 │   │   └── favicon.svg
 │   └── cv/CV_Jenovi_Dandou.pdf # CV téléchargeable
+├── labs/
+│   └── netcalc/                # démo autonome : CIDR + VLSM + convertisseurs
+│       ├── index.html
+│       ├── netcalc.css
+│       └── netcalc.js
 ├── .nojekyll                   # indispensable pour GitHub Pages
 └── README.md
 ```
@@ -88,6 +94,23 @@ Dans `index.html`, un élément se traduit avec :
 Attributs disponibles : `data-i18n` (texte), `data-i18n-html`, `data-i18n-placeholder`,
 `data-i18n-aria`.
 
+### Labs et démos
+
+Un projet peut pointer vers une démo avec le champ `demo` :
+
+```js
+{
+  id: "netcalc",
+  demo: "labs/netcalc/", // chemin relatif depuis la racine du site
+  // …
+}
+```
+
+Le bouton « Voir la démo » apparaît alors sur la carte et dans la fiche projet.
+Le lab NetCalc vit dans `labs/netcalc/` : HTML, CSS et JS autonomes, sans dépendance.
+Ses textes FR/EN sont regroupés dans `netcalc.js` (objet `I18N`), et ses calculs
+sont entièrement locaux.
+
 ### CV et photo
 
 - Remplacer `assets/cv/CV_Jenovi_Dandou.pdf` (même nom) pour mettre le CV à jour.
@@ -126,8 +149,9 @@ Le fichier `.nojekyll` évite le traitement Jekyll et permet de servir tous les 
 
 - Aucune dépendance npm, aucun build : modifier un fichier puis pousser suffit.
 - **Après une modification**, incrémenter le numéro de version dans `index.html`
-  (`?v=…` sur `styles.css`, `i18n.js`, `projects.js`, `main.js`) pour forcer le
-  rechargement des assets chez les visiteurs.
+  (`?v=…` sur `styles.css`, `i18n.js`, `projects.js`, `main.js`, `photo.jpg`) et dans
+  `labs/netcalc/index.html` (`netcalc.css`, `netcalc.js`) pour forcer le rechargement
+  des assets chez les visiteurs.
 - Polices : Space Grotesk et JetBrains Mono (Google Fonts), avec repli système.
 - `main.js` gère aussi le compteur animé, le scrollspy, la barre de progression et le menu mobile.
 - Le canvas est mis en pause quand il sort de l'écran ou quand l'onglet est masqué.

@@ -175,6 +175,13 @@
     const tags = project.stack.slice(0, 4)
       .map((tag) => `<li>${esc(tag)}</li>`).join("");
 
+    const demo = project.demo
+      ? `<a class="project-demo mono" href="${esc(project.demo)}" aria-label="${esc(t("projects.demo"))} — ${title}">
+           <span>${esc(t("projects.demo"))}</span>
+           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7m0 0H9m8 0v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+         </a>`
+      : "";
+
     return `
       <article class="project-card${project.featured ? " is-featured" : ""}" style="--d:${index * 55}ms">
         <div class="project-window">
@@ -191,11 +198,14 @@
           <h3>${title}</h3>
           <p class="project-tagline">${tagline}</p>
           <ul class="project-tags mono">${tags}</ul>
-          <button class="project-open mono" type="button" data-project="${esc(project.id)}"
-                  aria-label="${esc(t("projects.details"))} — ${title}">
-            <span>${esc(t("projects.details"))}</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m0 0-5-5m5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
+          <div class="project-actions">
+            <button class="project-open mono" type="button" data-project="${esc(project.id)}"
+                    aria-label="${esc(t("projects.details"))} — ${title}">
+              <span>${esc(t("projects.details"))}</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m0 0-5-5m5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            ${demo}
+          </div>
         </div>
       </article>`;
   }
@@ -243,6 +253,7 @@
         <div class="modal-meta mono">
           <span class="pill">${esc(t("cat." + project.cat))}</span>
           <span class="pill">${esc(project.year)}</span>
+          ${project.demo ? `<a class="pill pill-link" href="${esc(project.demo)}">↗ ${esc(t("projects.demo"))}</a>` : ""}
         </div>
       </div>
       <div class="modal-body">

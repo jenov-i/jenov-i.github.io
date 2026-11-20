@@ -3,6 +3,48 @@
    ========================================================= */
 const PROJECTS = [
   {
+    id: "netcalc",
+    year: "2026",
+    cat: "net",
+    featured: true,
+    demo: "labs/netcalc/",
+    title: {
+      fr: "NetCalc — calculateur CIDR & planificateur VLSM",
+      en: "NetCalc — CIDR calculator & VLSM planner"
+    },
+    tagline: {
+      fr: "Un outil réseau complet, exécuté entièrement dans le navigateur.",
+      en: "A complete network tool, running entirely in the browser."
+    },
+    context: {
+      fr: "Préparer un plan d’adressage à la main est lent et source d’erreurs. NetCalc réunit un calculateur CIDR, un planificateur VLSM et un convertisseur de masques dans une interface unique, sans serveur ni dépendance.",
+      en: "Preparing an addressing plan by hand is slow and error-prone. NetCalc brings a CIDR calculator, a VLSM planner and a mask converter into a single interface, with no server and no dependency."
+    },
+    bullets: {
+      fr: [
+        "Calculateur CIDR : adresse réseau, broadcast, masque, wildcard, plage utile et nombre d’hôtes.",
+        "Décomposition binaire de l’adresse et du masque, avec distinction visuelle des bits réseau et hôte.",
+        "Planificateur VLSM : tri décroissant des besoins, blocs alignés et contrôle du débordement.",
+        "Détection du type d’adresse (privée, publique, loopback, CGNAT, multicast…) et cas particuliers /31 et /32.",
+        "Convertisseur masque ↔ préfixe et formats décimaux, hexadécimaux et binaires d’une IPv4.",
+        "Copie du rapport CIDR et export CSV du plan d’adressage, interface bilingue FR/EN."
+      ],
+      en: [
+        "CIDR calculator: network address, broadcast, mask, wildcard, usable range and host count.",
+        "Binary breakdown of address and mask, with network and host bits visually distinguished.",
+        "VLSM planner: largest-first sorting, aligned blocks and overflow checks.",
+        "Address type detection (private, public, loopback, CGNAT, multicast…) plus /31 and /32 edge cases.",
+        "Mask ↔ prefix converter and decimal, hexadecimal and binary IPv4 formats.",
+        "Copy the CIDR report and export the addressing plan as CSV, with a bilingual FR/EN UI."
+      ]
+    },
+    result: {
+      fr: "Outil autonome et testé : un plan VLSM de six sous-réseaux est calculé et exporté en un clic, sans donner d’adresse de chevauchement.",
+      en: "Standalone, tested tool: a six-subnet VLSM plan is computed and exported in one click, with no overlapping addresses."
+    },
+    stack: ["JavaScript", "HTML", "CSS", "IPv4", "VLSM"]
+  },
+  {
     id: "pme-soc",
     year: "2026",
     cat: "sec",

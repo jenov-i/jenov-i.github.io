@@ -91,6 +91,7 @@ const I18N = {
     "projects.filter.aria": "Filtrer les projets",
     "projects.count": "projet(s) affiché(s)",
     "projects.details": "Ouvrir la fiche",
+    "projects.demo": "Voir la démo",
     "projects.empty": "Aucun projet dans cette catégorie.",
 
     "modal.context": "Contexte",
@@ -265,6 +266,7 @@ const I18N = {
     "projects.filter.aria": "Filter projects",
     "projects.count": "project(s) shown",
     "projects.details": "Open case study",
+    "projects.demo": "Live demo",
     "projects.empty": "No project in this category.",
 
     "modal.context": "Context",
