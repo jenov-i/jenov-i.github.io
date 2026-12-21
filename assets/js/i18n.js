@@ -134,6 +134,7 @@ const I18N = {
     "edu.2.thesis": "Soutenance — Implémentation d’une solution d’authentification centralisée (LDAP/RADIUS)",
     "edu.2.b1": "Environnement VMware ESXi avec serveur Ubuntu, pare-feu pfSense, annuaire OpenLDAP et serveur FreeRADIUS.",
     "edu.2.b2": "Authentification Wi-Fi centralisée via switches et points d’accès, validée en 802.1X.",
+    "edu.2.diploma": "Voir le diplôme (PDF)",
     "edu.3.title": "BAC+2 — Réseaux et Télécommunications",
     "edu.4.title": "Baccalauréat scientifique — série D",
 
@@ -141,7 +142,8 @@ const I18N = {
     "certs.done": "obtenue",
     "certs.trained": "formation",
     "certs.progress": "en cours",
-    "certs.since": "depuis août 2026",
+    "certs.since": "depuis début 2026",
+    "certs.viewCert": "Voir le certificat (PDF)",
 
     "contact.label": "Contact",
     "contact.title": "Parlons infrastructure.",
@@ -309,6 +311,7 @@ const I18N = {
     "edu.2.thesis": "Thesis — Implementing a centralised authentication solution (LDAP/RADIUS)",
     "edu.2.b1": "VMware ESXi environment with an Ubuntu server, pfSense firewall, OpenLDAP directory and FreeRADIUS server.",
     "edu.2.b2": "Centralised Wi-Fi authentication through switches and access points, validated with 802.1X.",
+    "edu.2.diploma": "View diploma (PDF)",
     "edu.3.title": "Higher National Diploma — Networks & Telecommunications",
     "edu.4.title": "Scientific Baccalaureate — series D",
 
@@ -316,7 +319,8 @@ const I18N = {
     "certs.done": "earned",
     "certs.trained": "training",
     "certs.progress": "in progress",
-    "certs.since": "since August 2026",
+    "certs.since": "since early 2026",
+    "certs.viewCert": "View certificate (PDF)",
 
     "contact.label": "Contact",
     "contact.title": "Let’s talk infrastructure.",

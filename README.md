@@ -18,7 +18,7 @@ téléchargement du CV et formulaire de contact via le client mail.
 - 15 projets filtrables par domaine (sécurité, réseaux, systèmes, dev & services).
 - Modales de fiches projets : contexte, missions, résultat, stack, lien vers la démo.
 - **Labs en ligne** : NetCalc, calculateur CIDR + planificateur VLSM (démo réelle, hors fiche).
-- Timeline expérience / formation, certifications.
+- Timeline expérience / formation, certifications avec liens vers le diplôme et le certificat PDF.
 - CV PDF téléchargeable, coordonnées copiables, formulaire `mailto:` prérempli.
 - Responsive, accessible (navigation clavier, focus visible, skip link), SEO + Open Graph.
 
@@ -49,7 +49,8 @@ python3 -m http.server 8000
 │   │   ├── photo.jpg           # portrait
 │   │   ├── og-image.jpg        # image de partage 1200×630
 │   │   └── favicon.svg
-│   └── cv/CV_Jenovi_Dandou.pdf # CV téléchargeable
+│   ├── cv/CV_Jenovi_Dandou.pdf # CV téléchargeable
+│   └── docs/                   # diplôme et certificats PDF (preuves)
 ├── labs/
 │   └── netcalc/                # démo autonome : CIDR + VLSM + convertisseurs
 │       ├── index.html
