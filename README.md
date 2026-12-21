@@ -19,12 +19,12 @@ maîtresse du héros.
   (`blender/hero_scene.py` → `assets/img/hero.webp`) directement sur le fond sombre,
   et 4 chiffres clés (35 labs, 12 domaines, 180 captures, 250 journaux).
 - **Bascule FR / EN** instantanée, mémorisée dans `localStorage` (`jd-lang`).
-- **Le lab** : 6 dossiers phares illustrés + catalogue filtrable et cherchable des **35 labs**
+- **Le lab** : 6 dossiers phares + catalogue filtrable et cherchable des **35 labs**
   publiés dans [`jenov-i/sysadmin-lab`](https://github.com/jenov-i/sysadmin-lab).
 - **Hors lab** : 15 projets filtrables par domaine (réseaux, systèmes, sécurité, dev & services),
   modale détaillée (contexte, missions, résultat, stack, liens).
 - **Méthode** : panneau terminal avec les 4 étapes de travail et 4 compteurs vérifiables.
-- **Profil** : portrait, fiche `whoami.txt` et liens CV / GitHub / dépôt du lab.
+- **Profil** : fiche `whoami.txt` et liens CV / GitHub / dépôt du lab.
 - **Parcours** : expérience, formation, certifications avec liens vers le diplôme et le certificat PDF.
 - **Contact** : coordonnées, copie en un clic avec toast, CV PDF téléchargeable.
 - **Mentions légales & confidentialité** dans une modale accessible (aucun cookie, aucun tracker).
@@ -54,8 +54,6 @@ python3 -m http.server 8000
 │   ├── fonts/                  # Space Grotesk variable + JetBrains Mono variable (woff2, latin)
 │   ├── img/
 │   │   ├── hero.webp           # rendu 3D Blender du lab miniature (1100×1100)
-│   │   ├── labs/               # 6 visuels des dossiers phares (schémas / captures réels)
-│   │   ├── photo.jpg           # portrait
 │   │   ├── og-image.jpg        # image de partage 1200×630
 │   │   └── favicon.svg
 │   ├── cv/CV_Jenovi_Dandou.pdf # CV téléchargeable
@@ -124,7 +122,6 @@ orthographique, fond transparent et shadow catcher.
 ### CV et photo
 
 - Remplacer `assets/cv/CV_Jenovi_Dandou.pdf` (même nom) pour mettre le CV à jour.
-- Remplacer `assets/img/photo.jpg` par un portrait carré (idéalement 760×760).
 
 ## Déploiement GitHub Pages
 
@@ -147,7 +144,7 @@ Le fichier `.nojekyll` évite le traitement Jekyll et permet de servir tous les 
   des assets chez les visiteurs.
 - Polices auto-hébergées (aucune requête Google Fonts) : Space Grotesk variable + JetBrains Mono variable.
 - Poids mesurés : ~345 Ko gzip au premier chargement (HTML ~11 Ko, CSS ~10 Ko, JS ~28 Ko,
-  polices ~55 Ko, rendu 3D ~243 Ko). Les visuels des dossiers et le portrait sont en `loading="lazy"`.
+  polices ~55 Ko, rendu 3D ~243 Ko).
 - Aucun cookie, aucun outil de mesure d'audience : la langue est mémorisée localement.
 
 ---

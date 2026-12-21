@@ -1714,26 +1714,7 @@ body.modal-open { overflow: hidden; }
 
 /* ---------- about side (portrait + whoami) ---------- */
 
-.about-side {
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-}
-.about-portrait {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-}
-.about-portrait .portrait-frame { width: min(190px, 56%); }
-.about-portrait figcaption {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 0.6rem;
-  color: var(--muted);
-  letter-spacing: 0.04em;
-}
+.about-side { display: flex; flex-direction: column; gap: 22px; }
 
 /* ---------- lab: sub headings, dossiers, catalogue, method ---------- */
 
@@ -1765,27 +1746,12 @@ body.modal-open { overflow: hidden; }
   transition: border-color 0.2s var(--ease), transform 0.2s var(--ease);
 }
 .dossier:hover { border-color: var(--line); transform: translateY(-3px); }
-.dossier-media {
-  display: block;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  border-bottom: 1px solid var(--border);
-  background: #03060a;
-}
-.dossier-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
-  transition: transform 0.5s var(--ease);
-}
-.dossier:hover .dossier-media img { transform: scale(1.03); }
-.dossier-body {
+.dossier:hover .dossier-body {
   flex: 1;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 18px 20px 20px;
+  padding: 22px 22px 20px;
 }
 .dossier-meta {
   display: flex;
