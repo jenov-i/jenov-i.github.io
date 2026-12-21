@@ -1778,7 +1778,7 @@ body.modal-open { overflow: hidden; }
 .dossier-body .chips { margin-top: auto; padding-top: 4px; }
 .dossier-body .doc-link { margin-top: 2px; }
 
-.catalog { margin-top: 4px; }
+.catalog { margin-top: 46px; }
 .catalog-title { font-size: 1.2rem; line-height: 1.3; letter-spacing: -0.015em; }
 .catalog-head {
   display: flex;

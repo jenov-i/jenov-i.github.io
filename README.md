@@ -19,7 +19,7 @@ maîtresse du héros.
   (`blender/hero_scene.py` → `assets/img/hero.webp`) directement sur le fond sombre,
   et 4 chiffres clés (35 labs, 12 domaines, 180 captures, 250 journaux).
 - **Bascule FR / EN** instantanée, mémorisée dans `localStorage` (`jd-lang`).
-- **Le lab** : 6 dossiers phares + catalogue filtrable et cherchable des **35 labs**
+- **Le lab** : catalogue filtrable et cherchable des **35 labs**
   publiés dans [`jenov-i/sysadmin-lab`](https://github.com/jenov-i/sysadmin-lab).
 - **Hors lab** : 15 projets filtrables par domaine (réseaux, systèmes, sécurité, dev & services),
   modale détaillée (contexte, missions, résultat, stack, liens).
@@ -49,7 +49,7 @@ python3 -m http.server 8000
 │   ├── css/styles.css          # thème complet, responsive, reduced-motion
 │   ├── js/
 │   │   ├── i18n.js             # dictionnaire FR/EN (232 clés, parité vérifiée)
-│   │   ├── data.js             # LAB_CATS, LABS (35), DOSSIERS (6), PROJECTS (15)
+│   │   ├── data.js             # LAB_CATS, LABS (35), PROJECTS (15)
 │   │   └── main.js             # langue, catalogue, filtres, modales, copie, menus, reveal
 │   ├── fonts/                  # Space Grotesk variable + JetBrains Mono variable (woff2, latin)
 │   ├── img/
@@ -76,7 +76,6 @@ python3 -m http.server 8000
 - `LABS` : les 35 labs (`slug`, `cat`, `date`, `title: {fr, en}`). Le lien pointe vers
   `https://github.com/jenov-i/sysadmin-lab/tree/main/<slug>`.
 - `LAB_CATS` : les 12 catégories du catalogue.
-- `DOSSIERS` : les 6 dossiers phares (métadonnées + preuve chiffrée).
 - `PROJECTS` : les 15 projets. Chaque projet suit ce schéma :
 
 ```js
