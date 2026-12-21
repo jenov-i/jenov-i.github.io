@@ -6,7 +6,7 @@
   <title>DANDOU Jenovi — Technicien Systèmes &amp; Réseaux | Portfolio</title>
   <meta name="description" content="Portfolio de DANDOU Jenovi, technicien systèmes &amp; réseaux à Brazzaville : 35 labs documentés en administration systèmes, réseaux, cybersécurité et supervision.">
   <meta name="author" content="DANDOU Jenovi">
-  <meta name="theme-color" content="#05070b">
+  <meta name="theme-color" content="#0a0705">
   <meta name="color-scheme" content="dark">
   <script>document.documentElement.classList.add('js');</script>
 
@@ -16,7 +16,7 @@
   <meta property="og:title" content="DANDOU Jenovi — Systèmes, Réseaux &amp; Cybersécurité">
   <meta property="og:description" content="Technicien Systèmes &amp; Réseaux à Brazzaville. 35 labs documentés : infrastructures, supervision, sécurité et support IT.">
   <meta property="og:url" content="https://jenov-i.github.io/">
-  <meta property="og:image" content="https://jenov-i.github.io/assets/img/og-image.jpg?v=20261221-dark">
+  <meta property="og:image" content="https://jenov-i.github.io/assets/img/og-image.jpg?v=20261221-orange">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="DANDOU Jenovi — Technicien Systèmes &amp; Réseaux">
@@ -25,14 +25,15 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="DANDOU Jenovi — Systèmes, Réseaux &amp; Cybersécurité">
   <meta name="twitter:description" content="Technicien Systèmes &amp; Réseaux à Brazzaville. 35 labs documentés : infrastructures, supervision, sécurité et support IT.">
-  <meta name="twitter:image" content="https://jenov-i.github.io/assets/img/og-image.jpg?v=20261221-dark">
+  <meta name="twitter:image" content="https://jenov-i.github.io/assets/img/og-image.jpg?v=20261221-orange">
   <link rel="canonical" href="https://jenov-i.github.io/">
 
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/img/favicon.svg">
-  <link rel="preload" href="assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261221-dark">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261221-orange">
+  <noscript><style>.reveal{opacity:1 !important;transform:none !important}.page{opacity:1 !important;visibility:visible !important;position:relative !important;min-height:100vh;pointer-events:auto !important}</style></noscript>
 
   <script type="application/ld+json">
   {
@@ -57,22 +58,21 @@
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#main" data-i18n="a11y.skip">Aller au contenu</a>
-  <div class="scroll-progress" aria-hidden="true"><span id="scroll-bar"></span></div>
+  <a class="skip-link mono" href="#main" data-i18n="a11y.skip">Aller au contenu</a>
+  <div class="bg-glow" aria-hidden="true"></div>
 
   <header class="site-header" id="site-header">
     <div class="wrap header-inner">
-      <a href="#top" class="brand" aria-label="DANDOU Jenovi — accueil">
-        <span class="brand-mark">JD</span>
-        <span class="brand-text mono">dandou@brazzaville<span class="brand-colon">:</span>~<span class="brand-cursor">$</span></span>
+      <a href="#home" class="brand" aria-label="DANDOU Jenovi — accueil">
+        portfolio<span class="brand-sep">.</span><span class="brand-accent">dandou</span>
       </a>
 
       <nav class="nav" id="nav" aria-label="Navigation principale" data-i18n-aria="a11y.nav">
+        <a href="#home" class="nav-link is-active" data-i18n="nav.home">Accueil</a>
         <a href="#about" class="nav-link" data-i18n="nav.about">À propos</a>
-        <a href="#skills" class="nav-link" data-i18n="nav.skills">Compétences</a>
         <a href="#lab" class="nav-link" data-i18n="nav.lab">Le lab</a>
         <a href="#projects" class="nav-link" data-i18n="nav.projects">Projets</a>
-        <a href="#journey" class="nav-link" data-i18n="nav.journey">Parcours</a>
+        <a href="#experience" class="nav-link" data-i18n="nav.journey">Parcours</a>
         <a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a>
       </nav>
 
@@ -80,7 +80,7 @@
         <button class="lang-toggle mono" id="lang-toggle" type="button" aria-label="Switch to English" title="Switch to English">
           <span class="lang-fr is-active">FR</span><span class="lang-sep">/</span><span class="lang-en">EN</span>
         </button>
-        <a class="btn btn-primary btn-sm header-cv" href="assets/cv/CV_Jenovi_Dandou.pdf" download="CV_Jenovi_Dandou.pdf">
+        <a class="btn btn-ghost btn-sm header-cv" href="assets/cv/CV_Jenovi_Dandou.pdf" download="CV_Jenovi_Dandou.pdf">
           <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19.5h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span data-i18n="nav.cv">CV</span>
         </a>
@@ -91,62 +91,90 @@
     </div>
   </header>
 
-  <main id="main">
-    <!-- ===================== HERO ===================== -->
-    <section class="hero" id="top">
-      <div class="hero-glow" aria-hidden="true"></div>
+  <main id="main" class="pages">
 
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <p class="hero-status">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span data-i18n="hero.status">Disponible pour un poste · Brazzaville, Congo</span>
-          </p>
+    <!-- ===================== HOME ===================== -->
+    <section class="page is-active" id="home" data-page="home" aria-labelledby="home-title" tabindex="-1">
+      <div class="page-inner">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="hero-status"><span class="status-dot" aria-hidden="true"></span><span data-i18n="hero.status">Disponible pour un poste · Brazzaville, Congo</span></p>
 
-          <p class="hero-kicker mono">// portfolio<span class="dim">_</span>2026 <span class="dim">·</span> systèmes <span class="dim">·</span> réseaux <span class="dim">·</span> sécurité</p>
+            <h1 class="hero-title" id="home-title">
+              <span class="hero-first">DANDOU</span>
+              <span class="grad hero-last">Jenovi</span>
+            </h1>
 
-          <h1 class="hero-title">
-            DANDOU <span class="grad">Jenovi</span>
-          </h1>
+            <p class="hero-role mono"><span class="slash">//</span> <span data-i18n="hero.role">Technicien Systèmes &amp; Réseaux · Cybersécurité · 35 labs publics</span></p>
 
-          <p class="hero-role mono" aria-live="polite">
-            <span class="prompt" aria-hidden="true">&gt;</span>
-            <span id="typed"></span><span class="caret" aria-hidden="true"></span>
-          </p>
+            <p class="hero-lead" data-i18n="hero.lead">
+              Je conçois, sécurise et supervise des infrastructures : réseaux, serveurs, annuaires,
+              sauvegardes et détection d’intrusion. 35 labs documentés et publiés, Licence pro ASR,
+              en Master 1 Cybersécurité.
+            </p>
 
-          <p class="hero-lead" data-i18n="hero.lead">
-            Je conçois, sécurise et supervise des infrastructures : réseaux, serveurs, annuaires,
-            sauvegardes et détection d’intrusion. 35 labs documentés et publiés, Licence pro ASR,
-            en Master 1 Cybersécurité.
-          </p>
+            <div class="hero-actions">
+              <a href="#lab" class="btn btn-primary">
+                <span data-i18n="hero.cta.projects">Explorer le lab</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a href="#contact" class="btn btn-ghost" data-i18n="hero.cta.contact">Me contacter</a>
+              <a href="assets/cv/CV_Jenovi_Dandou.pdf" download="CV_Jenovi_Dandou.pdf" class="btn btn-ghost">
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19.5h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span data-i18n="hero.cta.cv">Voir le CV</span>
+              </a>
+            </div>
 
-          <div class="hero-actions">
-            <a href="#lab" class="btn btn-primary">
-              <span data-i18n="hero.cta.projects">Explorer le lab</span>
-              <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M5 12h13m0 0-5-5m5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-            <a href="assets/cv/CV_Jenovi_Dandou.pdf" download="CV_Jenovi_Dandou.pdf" class="btn btn-ghost">
-              <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19.5h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <span data-i18n="hero.cta.cv">Télécharger le CV</span>
-            </a>
-            <a href="#contact" class="btn btn-text">
-              <span data-i18n="hero.cta.contact">Me contacter</span>
-            </a>
+            <div class="hero-socials">
+              <a class="social-link" href="https://github.com/jenov-i" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2.2Z" fill="currentColor"/></svg>
+              </a>
+              <a class="social-link" href="mailto:dandoujenovi@gmail.com" aria-label="E-mail">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m3.5 7 8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+              </a>
+              <a class="social-link" href="https://www.linkedin.com/in/jenovi-dandou" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.5 10.5V17M7.5 7.5h.01M11.5 17v-3.5a2 2 0 0 1 4 0V17M11.5 11.5V17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </a>
+            </div>
           </div>
 
-          <ul class="hero-badges">
-            <li class="mono"><span class="tick">✓</span> <span data-i18n="hero.badge1">FR natif · EN technique</span></li>
-            <li class="mono"><span class="tick">✓</span> <span data-i18n="hero.badge2">Google IT Support</span></li>
-            <li class="mono"><span class="tick">✓</span> <span data-i18n="hero.badge3">CCNA 200-301</span></li>
-          </ul>
+          <div class="hero-term">
+            <div class="term" role="region" aria-label="Terminal du lab" data-i18n-aria="term.aria">
+              <div class="term-bar">
+                <div class="term-tabs" role="tablist" aria-label="Terminal">
+                  <button class="term-tab is-active mono" type="button" role="tab" id="tab-session" aria-selected="true" aria-controls="panel-session" data-term-tab="session"><span data-i18n="term.tab1">Session lab</span></button>
+                  <button class="term-tab mono" type="button" role="tab" id="tab-whoami" aria-selected="false" aria-controls="panel-whoami" data-term-tab="whoami" tabindex="-1"><span data-i18n="term.tab2">whoami.txt</span></button>
+                </div>
+                <span class="term-meta mono" data-i18n="term.meta">sysadmin-lab · jenov@lab</span>
+              </div>
+              <div class="term-body">
+                <div class="term-panel is-active" id="panel-session" role="tabpanel" aria-labelledby="tab-session" data-term-panel="session">
+                  <p><span class="t-prompt">jenov@lab</span><span class="t-dim">:</span><span class="t-path">~</span><span class="t-dim">$</span> <span class="t-cmd">whoami</span></p>
+                  <p class="t-out">jenov · <span data-i18n="term.out.role">technicien systèmes &amp; réseaux</span></p>
+                  <p><span class="t-prompt">jenov@lab</span><span class="t-dim">:</span><span class="t-path">~</span><span class="t-dim">$</span> <span class="t-cmd">ls ~/sysadmin-lab</span></p>
+                  <p class="t-out"><span class="t-dir">01-linux</span><span class="t-dir">02-windows</span><span class="t-dir">03-reseaux</span><span class="t-dir">04-pare-feu-vpn</span><span class="t-dir">05-services</span><span class="t-dir">06-identite</span><span class="t-dir">…</span></p>
+                  <p><span class="t-prompt">jenov@lab</span><span class="t-dim">:</span><span class="t-path">~</span><span class="t-dim">$</span> <span class="t-cmd">systemctl status pfsense zabbix suricata</span></p>
+                  <p class="t-out"><span class="t-ok">●</span> pfsense.service <span class="t-ok" data-i18n="term.out.running">active (running)</span></p>
+                  <p class="t-out"><span class="t-ok">●</span> zabbix-server.service <span class="t-ok" data-i18n="term.out.running">active (running)</span></p>
+                  <p class="t-out"><span class="t-ok">●</span> suricata.service <span class="t-ok" data-i18n="term.out.running">active (running)</span></p>
+                  <p><span class="t-prompt">jenov@lab</span><span class="t-dim">:</span><span class="t-path">~</span><span class="t-dim">$</span> <span class="t-cmd">./lab.sh --stats</span></p>
+                  <p class="t-out" data-i18n="term.out.stats">35 labs · 12 domaines · 180 captures · 250 journaux</p>
+                  <p><span class="t-prompt">jenov@lab</span><span class="t-dim">:</span><span class="t-path">~</span><span class="t-dim">$</span> <span class="t-caret" aria-hidden="true"></span></p>
+                </div>
+                <div class="term-panel" id="panel-whoami" role="tabpanel" aria-labelledby="tab-whoami" data-term-panel="whoami" hidden>
+                  <p class="t-out"><span class="t-key" data-i18n="facts.name">nom</span><span class="t-dim"> : </span>DANDOU Jenovi</p>
+                  <p class="t-out"><span class="t-key" data-i18n="facts.roleLabel">rôle</span><span class="t-dim"> : </span><span data-i18n="facts.role">Technicien Systèmes &amp; Réseaux</span></p>
+                  <p class="t-out"><span class="t-key" data-i18n="facts.cityLabel">ville</span><span class="t-dim"> : </span>Brazzaville, Congo</p>
+                  <p class="t-out"><span class="t-key" data-i18n="facts.degreeLabel">formation</span><span class="t-dim"> : </span><span data-i18n="facts.degree">M1 Cybersécurité (en cours)</span></p>
+                  <p class="t-out"><span class="t-key" data-i18n="facts.langsLabel">langues</span><span class="t-dim"> : </span><span data-i18n="facts.langs">Français · Anglais technique</span></p>
+                  <p class="t-out"><span class="t-key" data-i18n="facts.statusLabel">statut</span><span class="t-dim"> : </span><span class="t-ok" data-i18n="facts.status">Ouvert aux opportunités</span></p>
+                  <p><span class="t-prompt">jenov@lab</span><span class="t-dim">:</span><span class="t-path">~</span><span class="t-dim">$</span> <span class="t-cmd" data-i18n="facts.foot">echo "prêt à déployer"</span><span class="t-caret" aria-hidden="true"></span></p>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div class="hero-visual">
-          <img class="hero-render" src="assets/img/hero.webp" alt="Rendu 3D isométrique d’un lab miniature : pare-feu, baie serveur, stockage, relais de supervision et postes reliés par des traces réseau." width="1100" height="1100" fetchpriority="high">
-        </div>
-      </div>
-
-      <div class="wrap">
         <div class="stats-bar" id="stats">
           <div class="stat">
             <span class="stat-num"><span data-count="35">0</span></span>
@@ -165,17 +193,28 @@
             <span class="stat-label" data-i18n="stats.sites">journaux bruts</span>
           </div>
         </div>
+
+        <footer class="page-foot home-foot">
+          <p class="mono">© <span class="year">2026</span> DANDOU Jenovi</p>
+          <div class="page-foot-links mono">
+            <button class="legal-open" type="button" data-i18n="footer.legal">Mentions légales</button>
+            <a href="https://github.com/jenov-i" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/in/jenovi-dandou" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </footer>
       </div>
     </section>
 
     <!-- ===================== ABOUT ===================== -->
-    <section class="section" id="about">
-      <div class="wrap">
-        <p class="section-label"><span class="label-idx">01</span><span class="slash">//</span><span data-i18n="about.label">À propos</span></p>
+    <section class="page" id="about" data-page="about" aria-labelledby="about-title" aria-hidden="true" tabindex="-1">
+      <div class="page-inner">
+        <header class="page-head reveal">
+          <p class="kicker mono"><span class="kicker-bar" aria-hidden="true"></span><span data-i18n="about.kicker">À propos</span></p>
+          <h1 class="page-title" id="about-title"><span data-i18n="about.titleA">Derrière</span> <span class="grad" data-i18n="about.titleB">le terminal</span></h1>
+        </header>
 
         <div class="about-grid">
-          <div class="about-main reveal">
-            <h2 class="section-title" data-i18n="about.title">Derrière le terminal</h2>
+          <div class="about-copy reveal">
             <p data-i18n="about.p1">
               Informaticien basé à Brazzaville, titulaire d’une Licence Professionnelle en Administration
               Systèmes &amp; Réseaux (ESGAE, 2025) et actuellement en Master 1 Sciences &amp; Technologies du
@@ -190,246 +229,316 @@
               claire et réutilisable.
             </p>
 
+            <ul class="tag-row" id="about-tags">
+              <li class="tag mono">Administration systèmes</li>
+              <li class="tag mono">Réseaux</li>
+              <li class="tag mono">Cybersécurité</li>
+              <li class="tag mono">Supervision</li>
+              <li class="tag mono">Support IT</li>
+              <li class="tag mono">VMware</li>
+              <li class="tag mono">Linux</li>
+              <li class="tag mono">Windows Server</li>
+            </ul>
+
             <div class="about-actions">
-              <a class="btn btn-ghost btn-sm" href="assets/cv/CV_Jenovi_Dandou.pdf" download="CV_Jenovi_Dandou.pdf">
+              <a class="btn btn-primary btn-sm" href="assets/cv/CV_Jenovi_Dandou.pdf" download="CV_Jenovi_Dandou.pdf">
                 <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19.5h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 <span data-i18n="about.cv">CV complet (PDF)</span>
               </a>
-              <a class="btn btn-text btn-sm" href="https://github.com/jenov-i" target="_blank" rel="noopener noreferrer">
+              <a class="btn btn-ghost btn-sm" href="https://github.com/jenov-i" target="_blank" rel="noopener noreferrer">
                 <span data-i18n="about.github">Voir mon GitHub</span>
-                <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M7 17 17 7m0 0H9m8 0v8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span aria-hidden="true">↗</span>
               </a>
-              <a class="btn btn-text btn-sm" href="https://github.com/jenov-i/sysadmin-lab" target="_blank" rel="noopener noreferrer">
+              <a class="btn btn-ghost btn-sm" href="https://github.com/jenov-i/sysadmin-lab" target="_blank" rel="noopener noreferrer">
                 <span data-i18n="about.lab">Dépôt sysadmin-lab</span>
-                <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M7 17 17 7m0 0H9m8 0v8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span aria-hidden="true">↗</span>
               </a>
             </div>
           </div>
 
-          <aside class="about-side reveal" aria-label="Informations rapides">
-            <div class="terminal-card">
-              <div class="terminal-bar">
-                <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="terminal-title mono">whoami.txt</span>
-              </div>
-              <dl class="fact-list mono">
-                <div><dt data-i18n="facts.name">nom</dt><dd>DANDOU Jenovi</dd></div>
-                <div><dt data-i18n="facts.roleLabel">rôle</dt><dd data-i18n="facts.role">Technicien Systèmes &amp; Réseaux</dd></div>
-                <div><dt data-i18n="facts.cityLabel">ville</dt><dd>Brazzaville, Congo</dd></div>
-                <div><dt data-i18n="facts.degreeLabel">formation</dt><dd data-i18n="facts.degree">M1 Cybersécurité (en cours)</dd></div>
-                <div><dt data-i18n="facts.langsLabel">langues</dt><dd data-i18n="facts.langs">Français · Anglais technique</dd></div>
-                <div><dt data-i18n="facts.statusLabel">statut</dt><dd class="accent" data-i18n="facts.status">Ouvert aux opportunités</dd></div>
-              </dl>
-              <p class="terminal-foot mono"><span class="prompt">$</span> <span data-i18n="facts.foot">echo "prêt à déployer"</span><span class="caret small" aria-hidden="true"></span></p>
-            </div>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== SKILLS ===================== -->
-    <section class="section section-alt" id="skills">
-      <div class="wrap">
-        <p class="section-label"><span class="label-idx">02</span><span class="slash">//</span><span data-i18n="skills.label">Compétences</span></p>
-        <div class="section-head reveal">
-          <h2 class="section-title" data-i18n="skills.title">La stack, concrètement</h2>
-          <p class="section-intro" data-i18n="skills.intro">
-            Des technologies apprises en cours, mais surtout éprouvées en lab, en documentation et en conditions réelles.
-          </p>
-        </div>
-
-        <div class="skill-groups">
-          <article class="skill-group reveal">
-            <header>
-              <span class="skill-idx mono">01</span>
-              <h3 data-i18n="skills.g1.title">Systèmes &amp; virtualisation</h3>
-              <p data-i18n="skills.g1.text">Socles Linux et Windows, annuaire, hyperviseurs.</p>
-            </header>
-            <ul class="chips">
-              <li>Linux Debian / Ubuntu</li><li>Windows Server 2022</li><li>Active Directory</li>
-              <li>DFS &amp; FSMO</li><li>PowerShell</li><li>VMware ESXi</li><li>Docker</li><li>PNetLab</li>
-            </ul>
-          </article>
-
-          <article class="skill-group reveal">
-            <header>
-              <span class="skill-idx mono">02</span>
-              <h3 data-i18n="skills.g2.title">Réseaux &amp; connectivité</h3>
-              <p data-i18n="skills.g2.text">Concevoir, segmenter, router, interconnecter.</p>
-            </header>
-            <ul class="chips">
-              <li>TCP/IP</li><li>VLAN</li><li>OSPF</li><li>ACL</li><li>VPN IPSec</li>
-              <li>pfSense</li><li>FortiGate</li><li>Cisco</li><li>VoIP / SIP</li>
-            </ul>
-          </article>
-
-          <article class="skill-group reveal">
-            <header>
-              <span class="skill-idx mono">03</span>
-              <h3 data-i18n="skills.g3.title">Sécurité &amp; supervision</h3>
-              <p data-i18n="skills.g3.text">Authentifier, filtrer, détecter, alerter.</p>
-            </header>
-            <ul class="chips">
-              <li>Suricata</li><li>Graylog</li><li>Zabbix</li><li>Nagios Core</li>
-              <li>OpenLDAP</li><li>FreeRADIUS</li><li>802.1X</li><li>OWASP ZAP</li><li data-i18n="skills.chip.hardening">Durcissement Linux</li>
-            </ul>
-          </article>
-
-          <article class="skill-group reveal">
-            <header>
-              <span class="skill-idx mono">04</span>
-              <h3 data-i18n="skills.g4.title">Services &amp; sauvegarde</h3>
-              <p data-i18n="skills.g4.text">Les briques qui font tourner une infrastructure.</p>
-            </header>
-            <ul class="chips">
-              <li>Bind9 / DNSSEC</li><li>DHCP</li><li>Postfix / Dovecot</li><li>SpamAssassin</li>
-              <li>ClamAV</li><li>Bacula + NAS</li><li>Kamailio</li><li>Asterisk</li>
-            </ul>
-          </article>
-
-          <article class="skill-group reveal">
-            <header>
-              <span class="skill-idx mono">05</span>
-              <h3 data-i18n="skills.g5.title">Développement &amp; données</h3>
-              <p data-i18n="skills.g5.text">Automatiser, outiller, exposer des API.</p>
-            </header>
-            <ul class="chips">
-              <li>Node.js</li><li>Express</li><li>MongoDB</li><li>PostgreSQL</li>
-              <li>MySQL</li><li>API REST</li><li>Swagger</li><li>HTML / CSS / JS</li>
-            </ul>
-          </article>
-        </div>
-
-        <div class="ticker-wrap" aria-hidden="true">
-          <div class="ticker mono">
-            <span>pfSense</span><i>◆</i><span>Zabbix</span><i>◆</i><span>Windows Server 2022</span><i>◆</i>
-            <span>Suricata</span><i>◆</i><span>Graylog</span><i>◆</i><span>Bacula</span><i>◆</i>
-            <span>OpenLDAP</span><i>◆</i><span>FreeRADIUS</span><i>◆</i><span>Docker</span><i>◆</i>
-            <span>FortiGate</span><i>◆</i><span>Nagios</span><i>◆</i><span>Debian</span><i>◆</i>
-            <span>pfSense</span><i>◆</i><span>Zabbix</span><i>◆</i><span>Windows Server 2022</span><i>◆</i>
-            <span>Suricata</span><i>◆</i><span>Graylog</span><i>◆</i><span>Bacula</span><i>◆</i>
-            <span>OpenLDAP</span><i>◆</i><span>FreeRADIUS</span><i>◆</i><span>Docker</span><i>◆</i>
-            <span>FortiGate</span><i>◆</i><span>Nagios</span><i>◆</i><span>Debian</span><i>◆</i>
+          <div class="expertise-grid">
+            <article class="expertise-card reveal">
+              <span class="icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="3.5" y="13.5" width="17" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 7.2h.01M7 16.8h.01M11 7.2h5M11 16.8h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </span>
+              <h2 data-i18n="expertise.1.title">Systèmes &amp; virtualisation</h2>
+              <p data-i18n="expertise.1.text">Linux Debian/Ubuntu, Windows Server 2022, Active Directory, VMware ESXi, Docker, PNetLab.</p>
+            </article>
+            <article class="expertise-card reveal">
+              <span class="icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="5" cy="18" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="19" cy="18" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.2V12m0 0-5.4 4.2M12 12l5.4 4.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </span>
+              <h2 data-i18n="expertise.2.title">Réseaux &amp; connectivité</h2>
+              <p data-i18n="expertise.2.text">TCP/IP, VLAN, OSPF, ACL, VPN IPSec, pfSense, FortiGate, Cisco, VoIP/SIP.</p>
+            </article>
+            <article class="expertise-card reveal">
+              <span class="icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3.2 5 6v5.4c0 4.2 2.8 7.4 7 9.4 4.2-2 7-5.2 7-9.4V6l-7-2.8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9 12 2.2 2.2L15.2 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <h2 data-i18n="expertise.3.title">Sécurité &amp; supervision</h2>
+              <p data-i18n="expertise.3.text">Suricata, Graylog, Zabbix, Nagios Core, OpenLDAP, FreeRADIUS, 802.1X, OWASP ZAP.</p>
+            </article>
+            <article class="expertise-card reveal">
+              <span class="icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 6v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+              </span>
+              <h2 data-i18n="expertise.4.title">Services &amp; sauvegarde</h2>
+              <p data-i18n="expertise.4.text">Bind9 / DNSSEC, DHCP, Postfix / Dovecot, ClamAV, Bacula + NAS, Kamailio, Asterisk.</p>
+            </article>
           </div>
         </div>
+
+        <section class="stack-section" aria-labelledby="stack-title">
+          <div class="section-head-row reveal">
+            <div>
+              <p class="kicker mono"><span class="kicker-bar" aria-hidden="true"></span><span data-i18n="skills.kicker">Compétences</span></p>
+              <h2 class="section-title" id="stack-title"><span data-i18n="skills.titleA">Stack</span> <span class="grad" data-i18n="skills.titleB">technique</span></h2>
+            </div>
+            <p class="section-note" data-i18n="skills.intro">Des technologies apprises en cours, mais surtout éprouvées en lab, en documentation et en conditions réelles.</p>
+          </div>
+
+          <div class="skill-cards">
+            <article class="skill-card reveal">
+              <div class="skill-card-head">
+                <span class="icon-box small" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="3.5" y="13.5" width="17" height="6.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 7.2h.01M7 16.8h.01M11 7.2h5M11 16.8h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                </span>
+                <h3 data-i18n="skills.g1.title">Systèmes &amp; virtualisation</h3>
+                <span class="badge badge-green mono" data-i18n="skills.badge">Expérience lab</span>
+              </div>
+              <p class="skill-card-text" data-i18n="skills.g1.text">Socles Linux et Windows, annuaire, hyperviseurs.</p>
+              <ul class="chips">
+                <li>Linux Debian / Ubuntu</li><li>Windows Server 2022</li><li>Active Directory</li>
+                <li>DFS &amp; FSMO</li><li>PowerShell</li><li>VMware ESXi</li><li>Docker</li><li>PNetLab</li>
+              </ul>
+            </article>
+
+            <article class="skill-card reveal">
+              <div class="skill-card-head">
+                <span class="icon-box small" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="5" cy="18" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="19" cy="18" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.2V12m0 0-5.4 4.2M12 12l5.4 4.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                </span>
+                <h3 data-i18n="skills.g2.title">Réseaux &amp; connectivité</h3>
+                <span class="badge badge-green mono" data-i18n="skills.badge">Expérience lab</span>
+              </div>
+              <p class="skill-card-text" data-i18n="skills.g2.text">Concevoir, segmenter, router, interconnecter.</p>
+              <ul class="chips">
+                <li>TCP/IP</li><li>VLAN</li><li>OSPF</li><li>ACL</li><li>VPN IPSec</li>
+                <li>pfSense</li><li>FortiGate</li><li>Cisco</li><li>VoIP / SIP</li>
+              </ul>
+            </article>
+
+            <article class="skill-card reveal">
+              <div class="skill-card-head">
+                <span class="icon-box small" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 3.2 5 6v5.4c0 4.2 2.8 7.4 7 9.4 4.2-2 7-5.2 7-9.4V6l-7-2.8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9 12 2.2 2.2L15.2 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <h3 data-i18n="skills.g3.title">Sécurité &amp; supervision</h3>
+                <span class="badge badge-green mono" data-i18n="skills.badge">Expérience lab</span>
+              </div>
+              <p class="skill-card-text" data-i18n="skills.g3.text">Authentifier, filtrer, détecter, alerter.</p>
+              <ul class="chips">
+                <li>Suricata</li><li>Graylog</li><li>Zabbix</li><li>Nagios Core</li>
+                <li>OpenLDAP</li><li>FreeRADIUS</li><li>802.1X</li><li>OWASP ZAP</li><li data-i18n="skills.chip.hardening">Durcissement Linux</li>
+              </ul>
+            </article>
+
+            <article class="skill-card reveal">
+              <div class="skill-card-head">
+                <span class="icon-box small" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 6v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+                </span>
+                <h3 data-i18n="skills.g4.title">Services &amp; sauvegarde</h3>
+                <span class="badge badge-green mono" data-i18n="skills.badge">Expérience lab</span>
+              </div>
+              <p class="skill-card-text" data-i18n="skills.g4.text">Les briques qui font tourner une infrastructure.</p>
+              <ul class="chips">
+                <li>Bind9 / DNSSEC</li><li>DHCP</li><li>Postfix / Dovecot</li><li>SpamAssassin</li>
+                <li>ClamAV</li><li>Bacula + NAS</li><li>Kamailio</li><li>Asterisk</li>
+              </ul>
+            </article>
+
+            <article class="skill-card reveal">
+              <div class="skill-card-head">
+                <span class="icon-box small" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="m8.5 8-4 4 4 4m7-8 4 4-4 4M13.5 5.5l-3 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <h3 data-i18n="skills.g5.title">Développement &amp; données</h3>
+                <span class="badge badge-green mono" data-i18n="skills.badge">Expérience lab</span>
+              </div>
+              <p class="skill-card-text" data-i18n="skills.g5.text">Automatiser, outiller, exposer des API.</p>
+              <ul class="chips">
+                <li>Node.js</li><li>Express</li><li>MongoDB</li><li>PostgreSQL</li>
+                <li>MySQL</li><li>API REST</li><li>Swagger</li><li>HTML / CSS / JS</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <footer class="page-foot">
+          <p class="mono">© <span class="year">2026</span> DANDOU Jenovi</p>
+          <div class="page-foot-links mono">
+            <button class="legal-open" type="button" data-i18n="footer.legal">Mentions légales</button>
+            <a href="https://github.com/jenov-i" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/in/jenovi-dandou" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </footer>
       </div>
     </section>
 
     <!-- ===================== LAB ===================== -->
-    <section class="section" id="lab">
-      <div class="wrap">
-        <p class="section-label"><span class="label-idx">03</span><span class="slash">//</span><span data-i18n="lab.label">Le lab</span></p>
-        <div class="section-head reveal">
-          <h2 class="section-title" data-i18n="lab.title">Le lab, en public</h2>
-          <p class="section-intro" data-i18n="lab.intro">
-            35 labs documentés dans sysadmin-lab : schémas d’architecture, configurations, captures d’écran et
-            journaux bruts. Chaque lab tourne sur une VM ou un conteneur réel, et tout est public.
-          </p>
-        </div>
-
-        <div class="lab-repo-link reveal">
+    <section class="page" id="lab" data-page="lab" aria-labelledby="lab-title" aria-hidden="true" tabindex="-1">
+      <div class="page-inner">
+        <header class="page-head page-head-row reveal">
+          <div>
+            <p class="kicker mono"><span class="kicker-bar" aria-hidden="true"></span><span data-i18n="lab.kicker">Le lab</span></p>
+            <h1 class="page-title" id="lab-title"><span data-i18n="lab.titleA">Le lab,</span> <span class="grad" data-i18n="lab.titleB">en public</span></h1>
+            <p class="page-intro" data-i18n="lab.intro">
+              35 labs documentés dans sysadmin-lab : schémas d’architecture, configurations, captures d’écran et
+              journaux bruts. Chaque lab tourne sur une VM ou un conteneur réel, et tout est public.
+            </p>
+          </div>
           <a class="btn btn-ghost btn-sm" href="https://github.com/jenov-i/sysadmin-lab" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M7 17 17 7m0 0H9m8 0v8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span data-i18n="lab.repo">Voir le dépôt sysadmin-lab</span>
           </a>
-        </div>
+        </header>
 
-        <div class="catalog" id="catalog">
-          <h3 class="sub-heading mono reveal"><span class="tick-box" aria-hidden="true">▸</span> <span data-i18n="lab.cat.label">Catalogue</span></h3>
-          <div class="catalog-head reveal">
-            <h4 class="catalog-title" data-i18n="lab.cat.title">Les 35 labs, domaine par domaine</h4>
+        <div class="catalog-panel reveal" id="catalog">
+          <div class="catalog-top">
             <label class="lab-search">
-              <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m16.5 16.5 4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m16.5 16.5 4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
               <input type="search" id="lab-search" autocomplete="off" spellcheck="false" placeholder="Filtrer : pfsense, vlan, pki…" data-i18n-placeholder="lab.cat.search.ph" aria-label="Rechercher dans les labs" data-i18n-aria="lab.cat.search.aria">
             </label>
+            <p class="catalog-count mono" id="lab-count" aria-live="polite"></p>
           </div>
           <div class="filters lab-filters" id="lab-filters" role="group" aria-label="Filtrer les labs" data-i18n-aria="lab.cat.aria"></div>
-          <p class="catalog-count mono" id="lab-count" aria-live="polite"></p>
           <ul class="lab-list" id="lab-list"></ul>
           <p class="projects-empty mono" id="lab-empty" hidden data-i18n="lab.cat.empty">Aucun lab ne correspond à cette recherche.</p>
           <noscript><p class="noscript" data-i18n="lab.cat.noscript">Le catalogue interactif a besoin de JavaScript. Retrouvez les 35 labs sur le dépôt sysadmin-lab.</p></noscript>
         </div>
 
-        <div class="method-block">
-          <h3 class="sub-heading mono reveal"><span class="tick-box" aria-hidden="true">▸</span> <span data-i18n="method.label">Méthode</span></h3>
+        <section class="method-block" aria-labelledby="method-title">
+          <div class="section-head-row reveal">
+            <div>
+              <p class="kicker mono"><span class="kicker-bar" aria-hidden="true"></span><span data-i18n="method.label">Méthode</span></p>
+              <h2 class="section-title" id="method-title"><span data-i18n="method.titleA">Comment je</span> <span class="grad" data-i18n="method.titleB">travaille</span></h2>
+            </div>
+          </div>
           <div class="method-grid reveal">
             <div class="method-copy">
-              <h4 class="method-title" data-i18n="method.title">Comment je travaille</h4>
               <p data-i18n="method.p1">
                 Chaque lab part d’un besoin réel, tourne sur une VM ou un conteneur, puis laisse derrière lui
                 des fichiers vérifiables. Pas de capture inventée, pas de configuration jamais testée.
               </p>
-              <ul class="method-stats mono">
-                <li><b>35</b> <span data-i18n="method.stat1">README détaillés</span></li>
-                <li><b>35</b> <span data-i18n="method.stat2">schémas d’architecture</span></li>
-                <li><b>180</b> <span data-i18n="method.stat3">captures réelles</span></li>
-                <li><b>250</b> <span data-i18n="method.stat4">journaux bruts</span></li>
+              <ul class="method-stats">
+                <li><b class="mono">35</b> <span data-i18n="method.stat1">README détaillés</span></li>
+                <li><b class="mono">35</b> <span data-i18n="method.stat2">schémas d’architecture</span></li>
+                <li><b class="mono">180</b> <span data-i18n="method.stat3">captures réelles</span></li>
+                <li><b class="mono">250</b> <span data-i18n="method.stat4">journaux bruts</span></li>
               </ul>
             </div>
             <ol class="steps">
               <li>
                 <span class="step-n mono">01</span>
-                <div><h5 data-i18n="method.1.title">Exécuter</h5><p data-i18n="method.1.text">VM Debian, Windows Server ou parc VMware et QEMU/KVM : chaque lab tourne pour de vrai.</p></div>
+                <div><h3 data-i18n="method.1.title">Exécuter</h3><p data-i18n="method.1.text">VM Debian, Windows Server ou parc VMware et QEMU/KVM : chaque lab tourne pour de vrai.</p></div>
               </li>
               <li>
                 <span class="step-n mono">02</span>
-                <div><h5 data-i18n="method.2.title">Prouver</h5><p data-i18n="method.2.text">Sorties réelles, captures de console et journaux horodatés, conservés tels quels.</p></div>
+                <div><h3 data-i18n="method.2.title">Prouver</h3><p data-i18n="method.2.text">Sorties réelles, captures de console et journaux horodatés, conservés tels quels.</p></div>
               </li>
               <li>
                 <span class="step-n mono">03</span>
-                <div><h5 data-i18n="method.3.title">Documenter</h5><p data-i18n="method.3.text">README, schéma d’architecture et fichiers de configuration publiés dans le dépôt.</p></div>
+                <div><h3 data-i18n="method.3.title">Documenter</h3><p data-i18n="method.3.text">README, schéma d’architecture et fichiers de configuration publiés dans le dépôt.</p></div>
               </li>
               <li>
                 <span class="step-n mono">04</span>
-                <div><h5 data-i18n="method.4.title">Contrôler</h5><p data-i18n="method.4.text">Liens, images et secrets vérifiés avant chaque publication.</p></div>
+                <div><h3 data-i18n="method.4.title">Contrôler</h3><p data-i18n="method.4.text">Liens, images et secrets vérifiés avant chaque publication.</p></div>
               </li>
             </ol>
           </div>
-        </div>
+        </section>
+
+        <footer class="page-foot">
+          <p class="mono">© <span class="year">2026</span> DANDOU Jenovi</p>
+          <div class="page-foot-links mono">
+            <button class="legal-open" type="button" data-i18n="footer.legal">Mentions légales</button>
+            <a href="https://github.com/jenov-i" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/in/jenovi-dandou" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </footer>
       </div>
     </section>
 
     <!-- ===================== PROJECTS ===================== -->
-    <section class="section section-alt" id="projects">
-      <div class="wrap">
-        <p class="section-label"><span class="label-idx">04</span><span class="slash">//</span><span data-i18n="projects.label">Projets</span></p>
-        <div class="section-head reveal">
-          <h2 class="section-title" data-i18n="projects.title">Hors lab</h2>
-          <p class="section-intro" data-i18n="projects.intro">
+    <section class="page" id="projects" data-page="projects" aria-labelledby="projects-title" aria-hidden="true" tabindex="-1">
+      <div class="page-inner">
+        <header class="page-head reveal">
+          <p class="kicker mono"><span class="kicker-bar" aria-hidden="true"></span><span data-i18n="projects.kicker">Projets</span></p>
+          <h1 class="page-title" id="projects-title"><span data-i18n="projects.titleA">Hors</span> <span class="grad" data-i18n="projects.titleB">lab</span></h1>
+          <p class="page-intro" data-i18n="projects.intro">
             Des outils maison, des services auto-hébergés et les premiers projets qui ont précédé sysadmin-lab.
             Filtrez par domaine, cliquez pour ouvrir le détail.
           </p>
-        </div>
+        </header>
 
-        <div class="filters" id="filters" role="group" aria-label="Filtrer les projets" data-i18n-aria="projects.filter.aria">
-          <button class="filter is-active mono" data-filter="all" type="button" data-i18n="projects.filter.all">tous</button>
-          <button class="filter mono" data-filter="sec" type="button" data-i18n="projects.filter.sec">sécurité</button>
-          <button class="filter mono" data-filter="net" type="button" data-i18n="projects.filter.net">réseaux</button>
-          <button class="filter mono" data-filter="sys" type="button" data-i18n="projects.filter.sys">systèmes</button>
-          <button class="filter mono" data-filter="dev" type="button" data-i18n="projects.filter.dev">dev &amp; services</button>
+        <div class="filters reveal" id="filters" role="group" aria-label="Filtrer les projets" data-i18n-aria="projects.filter.aria">
+          <button class="filter is-active mono" data-filter="all" type="button"><span data-i18n="projects.filter.all">tous</span><span class="filter-n" data-filter-n="all">15</span></button>
+          <button class="filter mono" data-filter="sec" type="button"><span data-i18n="projects.filter.sec">sécurité</span><span class="filter-n" data-filter-n="sec">5</span></button>
+          <button class="filter mono" data-filter="net" type="button"><span data-i18n="projects.filter.net">réseaux</span><span class="filter-n" data-filter-n="net">3</span></button>
+          <button class="filter mono" data-filter="sys" type="button"><span data-i18n="projects.filter.sys">systèmes</span><span class="filter-n" data-filter-n="sys">4</span></button>
+          <button class="filter mono" data-filter="dev" type="button"><span data-i18n="projects.filter.dev">dev &amp; services</span><span class="filter-n" data-filter-n="dev">3</span></button>
         </div>
 
         <div class="projects-grid" id="projects-grid"></div>
         <noscript><p class="noscript">Activez JavaScript pour afficher la galerie de projets détaillée.</p></noscript>
+
+        <footer class="page-foot">
+          <p class="mono">© <span class="year">2026</span> DANDOU Jenovi</p>
+          <div class="page-foot-links mono">
+            <button class="legal-open" type="button" data-i18n="footer.legal">Mentions légales</button>
+            <a href="https://github.com/jenov-i" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/in/jenovi-dandou" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </footer>
       </div>
     </section>
 
-    <!-- ===================== JOURNEY ===================== -->
-    <section class="section" id="journey">
-      <div class="wrap">
-        <p class="section-label"><span class="label-idx">05</span><span class="slash">//</span><span data-i18n="journey.label">Parcours</span></p>
-        <div class="section-head reveal">
-          <h2 class="section-title" data-i18n="journey.title">Expérience &amp; formation</h2>
-          <p class="section-intro" data-i18n="journey.intro">Le terrain, les diplômes, et ce que j’ai appris entre les deux.</p>
+    <!-- ===================== EXPERIENCE / JOURNEY ===================== -->
+    <section class="page" id="experience" data-page="experience" aria-labelledby="experience-title" aria-hidden="true" tabindex="-1">
+      <div class="page-inner">
+        <header class="page-head reveal">
+          <p class="kicker mono"><span class="kicker-bar" aria-hidden="true"></span><span data-i18n="journey.kicker">Parcours</span></p>
+          <h1 class="page-title" id="experience-title"><span data-i18n="journey.titleA">Expérience</span> <span class="grad" data-i18n="journey.titleB">&amp; formation</span></h1>
+          <p class="page-intro" data-i18n="journey.intro">Le terrain, les diplômes, et ce que j’ai appris entre les deux.</p>
+        </header>
+
+        <div class="focus-grid">
+          <article class="focus-card reveal">
+            <p class="focus-label mono" data-i18n="focus.1.label">Terrain</p>
+            <p class="focus-text" data-i18n="focus.1.text">Support IT &amp; réseaux — DSI d’un ministère</p>
+          </article>
+          <article class="focus-card reveal">
+            <p class="focus-label mono" data-i18n="focus.2.label">Lab personnel</p>
+            <p class="focus-text" data-i18n="focus.2.text">35 labs documentés et publiés</p>
+          </article>
+          <article class="focus-card reveal">
+            <p class="focus-label mono" data-i18n="focus.3.label">Formation</p>
+            <p class="focus-text" data-i18n="focus.3.text">Master 1 Cybersécurité — CFI-CIRAS</p>
+          </article>
+          <article class="focus-card reveal">
+            <p class="focus-label mono" data-i18n="focus.4.label">Certifications</p>
+            <p class="focus-text" data-i18n="focus.4.text">Google IT Support · CCNA 200-301</p>
+          </article>
         </div>
 
         <div class="journey-grid">
           <div class="journey-col reveal">
-            <h3 class="journey-heading mono"><span class="tick-box" aria-hidden="true">▸</span> <span data-i18n="journey.exp">Expérience</span></h3>
+            <h2 class="col-title mono"><span class="kicker-bar" aria-hidden="true"></span><span data-i18n="journey.exp">Expérience</span></h2>
             <div class="timeline">
               <article class="timeline-item">
                 <p class="timeline-date mono" data-i18n="exp.1.date">Fév. – Mai 2025</p>
-                <h4 data-i18n="exp.1.role">Stagiaire — Support technique &amp; réseaux</h4>
+                <h3 data-i18n="exp.1.role">Stagiaire — Support technique &amp; réseaux</h3>
                 <p class="timeline-org" data-i18n="exp.1.org">DSI · Ministère de la Fonction Publique, du Travail et de la Sécurité Sociale</p>
                 <p class="timeline-loc mono">Brazzaville, Congo</p>
                 <ul class="bullets">
@@ -441,8 +550,8 @@
               </article>
 
               <article class="timeline-item">
-                <p class="timeline-date mono" data-i18n="exp.2.date">2024 – aujourd’hui</p>
-                <h4 data-i18n="exp.2.role">Administrateur de mon laboratoire personnel</h4>
+                <p class="timeline-date mono"><span data-i18n="exp.2.date">2024 – aujourd’hui</span> <span class="badge badge-green" data-i18n="journey.current">actuel</span></p>
+                <h3 data-i18n="exp.2.role">Administrateur de mon laboratoire personnel</h3>
                 <p class="timeline-org" data-i18n="exp.2.org">Infrastructure, sécurité &amp; supervision — projets autoportés</p>
                 <p class="timeline-loc mono">Lab VMware · Brazzaville</p>
                 <ul class="bullets">
@@ -455,18 +564,18 @@
           </div>
 
           <div class="journey-col reveal">
-            <h3 class="journey-heading mono"><span class="tick-box" aria-hidden="true">▸</span> <span data-i18n="journey.edu">Formation</span></h3>
+            <h2 class="col-title mono"><span class="kicker-bar" aria-hidden="true"></span><span data-i18n="journey.edu">Formation</span></h2>
             <div class="timeline">
               <article class="timeline-item">
-                <p class="timeline-date mono">2026 – en cours</p>
-                <h4 data-i18n="edu.1.title">Master 1 — Sciences &amp; Technologies du Numérique</h4>
+                <p class="timeline-date mono" data-i18n="edu.1.date">2026 – en cours</p>
+                <h3 data-i18n="edu.1.title">Master 1 — Sciences &amp; Technologies du Numérique</h3>
                 <p class="timeline-org" data-i18n="edu.1.org">CFI-CIRAS — option Cybersécurité</p>
                 <p class="timeline-loc mono">Brazzaville</p>
               </article>
 
               <article class="timeline-item">
                 <p class="timeline-date mono">2025</p>
-                <h4 data-i18n="edu.2.title">Licence Professionnelle — Administration Systèmes &amp; Réseaux</h4>
+                <h3 data-i18n="edu.2.title">Licence Professionnelle — Administration Systèmes &amp; Réseaux</h3>
                 <p class="timeline-org" data-i18n="edu.2.org">ESGAE — Brazzaville</p>
                 <p class="timeline-thesis" data-i18n="edu.2.thesis">Soutenance — Implémentation d’une solution d’authentification centralisée (LDAP/RADIUS)</p>
                 <a class="doc-link mono" href="assets/docs/Licence_ASR_ESGAE_2025.pdf" target="_blank" rel="noopener"><span data-i18n="edu.2.diploma">Voir le diplôme (PDF)</span> ↗</a>
@@ -478,14 +587,14 @@
 
               <article class="timeline-item">
                 <p class="timeline-date mono">2022 – 2024</p>
-                <h4 data-i18n="edu.3.title">BAC+2 — Réseaux et Télécommunications</h4>
+                <h3 data-i18n="edu.3.title">BAC+2 — Réseaux et Télécommunications</h3>
                 <p class="timeline-org">EAD Brazzaville</p>
                 <p class="timeline-loc mono">Brazzaville</p>
               </article>
 
               <article class="timeline-item">
                 <p class="timeline-date mono">2022</p>
-                <h4 data-i18n="edu.4.title">Baccalauréat scientifique — série D</h4>
+                <h3 data-i18n="edu.4.title">Baccalauréat scientifique — série D</h3>
                 <p class="timeline-org">Lycée Nganga Edouard (LNE)</p>
                 <p class="timeline-loc mono">Brazzaville</p>
               </article>
@@ -493,15 +602,15 @@
           </div>
         </div>
 
-        <h3 class="certs-heading mono reveal"><span class="tick-box" aria-hidden="true">▸</span> <span data-i18n="certs.title">Certifications &amp; formations</span></h3>
+        <h2 class="certs-heading mono reveal"><span class="kicker-bar" aria-hidden="true"></span><span data-i18n="certs.title">Certifications &amp; formations</span></h2>
         <div class="certs-grid">
           <article class="cert reveal">
             <div class="cert-top">
               <span class="cert-badge mono">Google</span>
               <span class="cert-state is-done mono" data-i18n="certs.done">obtenue</span>
             </div>
-            <h4>Google IT Support Professional Certificate</h4>
-            <p class="mono">Google · Coursera — 2025</p>
+            <h3>Google IT Support Professional Certificate</h3>
+            <p>Google · Coursera — 2025</p>
             <a class="doc-link mono" href="assets/docs/Google_IT_Support_Coursera_2025.pdf" target="_blank" rel="noopener"><span data-i18n="certs.viewCert">Voir le certificat (PDF)</span> ↗</a>
           </article>
           <article class="cert reveal">
@@ -509,83 +618,91 @@
               <span class="cert-badge mono">Cisco</span>
               <span class="cert-state is-done mono" data-i18n="certs.trained">formation</span>
             </div>
-            <h4>CCNA 200-301</h4>
-            <p class="mono">iCONNECT — 2025</p>
+            <h3>CCNA 200-301</h3>
+            <p>iCONNECT — 2025</p>
           </article>
           <article class="cert reveal">
             <div class="cert-top">
               <span class="cert-badge mono">Akamai</span>
               <span class="cert-state is-progress mono" data-i18n="certs.progress">en cours</span>
             </div>
-            <h4>Network Engineer Professional Certificate</h4>
-            <p class="mono">Akamai · Coursera — <span data-i18n="certs.since">depuis début 2026</span></p>
+            <h3>Network Engineer Professional Certificate</h3>
+            <p>Akamai · Coursera — <span data-i18n="certs.since">depuis début 2026</span></p>
           </article>
         </div>
+
+        <footer class="page-foot">
+          <p class="mono">© <span class="year">2026</span> DANDOU Jenovi</p>
+          <div class="page-foot-links mono">
+            <button class="legal-open" type="button" data-i18n="footer.legal">Mentions légales</button>
+            <a href="https://github.com/jenov-i" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/in/jenovi-dandou" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </footer>
       </div>
     </section>
 
     <!-- ===================== CONTACT ===================== -->
-    <section class="section section-alt" id="contact">
-      <div class="wrap">
-        <p class="section-label"><span class="label-idx">06</span><span class="slash">//</span><span data-i18n="contact.label">Contact</span></p>
-
+    <section class="page" id="contact" data-page="contact" aria-labelledby="contact-title" aria-hidden="true" tabindex="-1">
+      <div class="page-inner">
         <div class="contact-grid">
           <div class="contact-copy reveal">
-            <h2 class="section-title" data-i18n="contact.title">Parlons infrastructure.</h2>
-            <p class="section-intro" data-i18n="contact.intro">
+            <p class="kicker mono"><span class="kicker-bar" aria-hidden="true"></span><span data-i18n="contact.kicker">Contact</span></p>
+            <h1 class="page-title" id="contact-title"><span data-i18n="contact.titleA">Parlons</span> <span class="grad" data-i18n="contact.titleB">infrastructure.</span></h1>
+            <p class="page-intro" data-i18n="contact.intro">
               Une opportunité, un stage, un projet réseau ou un besoin de support ? Mon inbox est ouvert.
             </p>
 
             <ul class="contact-list">
-              <li>
-                <span class="contact-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24"><path d="M3 6h18v12H3z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m3 7 9 6 9-6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+              <li class="contact-card">
+                <span class="icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m3.5 7 8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
                 </span>
-                <div>
-                  <span class="contact-label mono">e-mail</span>
+                <div class="contact-main">
+                  <span class="contact-label mono" data-i18n="contact.email">e-mail</span>
                   <a href="mailto:dandoujenovi@gmail.com">dandoujenovi@gmail.com</a>
                 </div>
                 <button class="copy-btn mono" type="button" data-copy="dandoujenovi@gmail.com" data-i18n="contact.copy" data-i18n-aria="contact.copy.aria" aria-label="Copier l’adresse e-mail">copier</button>
               </li>
-              <li>
-                <span class="contact-icon" aria-hidden="true">
+              <li class="contact-card">
+                <span class="icon-box" aria-hidden="true">
                   <svg viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
                 </span>
-                <div>
+                <div class="contact-main">
                   <span class="contact-label mono" data-i18n="contact.phone">téléphone / whatsapp</span>
                   <a href="tel:+242065054624">+242 06 505 46 24</a>
                   <a href="tel:+242068183372">+242 06 818 33 72</a>
                 </div>
                 <button class="copy-btn mono" type="button" data-copy="+242 06 505 46 24 / +242 06 818 33 72" data-i18n="contact.copy" data-i18n-aria="contact.copy.aria" aria-label="Copier le numéro de téléphone">copier</button>
               </li>
-              <li>
-                <span class="contact-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 9h8M8 13h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <li class="contact-card">
+                <span class="icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.5 10.5V17M7.5 7.5h.01M11.5 17v-3.5a2 2 0 0 1 4 0V17M11.5 11.5V17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
                 </span>
-                <div>
+                <div class="contact-main">
                   <span class="contact-label mono">linkedin</span>
                   <a href="https://www.linkedin.com/in/jenovi-dandou" target="_blank" rel="noopener noreferrer">in/jenovi-dandou</a>
                 </div>
+                <a class="mini-link mono" href="https://www.linkedin.com/in/jenovi-dandou" target="_blank" rel="noopener noreferrer"><span data-i18n="contact.open">ouvrir</span> ↗</a>
               </li>
-              <li>
-                <span class="contact-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24"><path d="M9 19c-4 1.2-4-2.2-6-2.5m12 5v-3.6a3.1 3.1 0 0 0-.9-2.4c3-.3 6.1-1.5 6.1-6.6a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.6s-1.1-.3-3.7 1.4a12.6 12.6 0 0 0-6.6 0C5.8 1.5 4.7 1.8 4.7 1.8a4.8 4.8 0 0 0-.1 3.6A5.2 5.2 0 0 0 3.2 9c0 5 3.1 6.3 6.1 6.6a3.1 3.1 0 0 0-.9 2.4V21" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <li class="contact-card">
+                <span class="icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 2.2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2.2Z" fill="currentColor"/></svg>
                 </span>
-                <div>
+                <div class="contact-main">
                   <span class="contact-label mono">github</span>
                   <a href="https://github.com/jenov-i" target="_blank" rel="noopener noreferrer">github.com/jenov-i</a>
                 </div>
+                <a class="mini-link mono" href="https://github.com/jenov-i" target="_blank" rel="noopener noreferrer"><span data-i18n="contact.open">ouvrir</span> ↗</a>
               </li>
             </ul>
 
             <p class="contact-loc mono"><span class="status-dot small" aria-hidden="true"></span> Brazzaville, Congo <span class="dim">·</span> UTC+1 <span class="dim">·</span> <span data-i18n="contact.remote">remote-friendly</span></p>
           </div>
 
-          <div class="terminal-card contact-form-card reveal">
-            <div class="terminal-bar">
-              <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="terminal-title mono">contact --new</span>
-            </div>
+          <div class="form-card reveal">
+            <h2 class="form-heading" data-i18n="form.heading">Envoyer un message</h2>
+            <p class="form-sub" data-i18n="form.sub">Je réponds sous 24 h.</p>
             <form id="contact-form" novalidate>
               <div class="field-row">
                 <label class="field">
@@ -614,8 +731,8 @@
               </label>
 
               <button type="submit" class="btn btn-primary btn-block">
-                <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="m3 11 18-8-8 18-2.5-7.5L3 11Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
                 <span data-i18n="form.send">Envoyer le message</span>
+                <span aria-hidden="true">→</span>
               </button>
 
               <p class="form-note mono" data-i18n="form.note">
@@ -625,30 +742,18 @@
             </form>
           </div>
         </div>
+
+        <footer class="page-foot">
+          <p class="mono">© <span class="year">2026</span> DANDOU Jenovi</p>
+          <div class="page-foot-links mono">
+            <button class="legal-open" type="button" data-i18n="footer.legal">Mentions légales</button>
+            <a href="https://github.com/jenov-i" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/in/jenovi-dandou" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </footer>
       </div>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <div class="footer-brand">
-        <span class="brand-mark small">JD</span>
-        <div>
-          <p class="footer-name">DANDOU Jenovi</p>
-          <p class="footer-role mono" data-i18n="footer.role">Technicien Systèmes &amp; Réseaux · Brazzaville, Congo</p>
-        </div>
-      </div>
-      <p class="footer-note mono" data-i18n="footer.note">Conçu et codé à la main. HTML, CSS &amp; JavaScript vanilla — sans build.</p>
-      <div class="footer-links">
-        <a href="https://github.com/jenov-i" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GitHub</a>
-        <a href="https://www.linkedin.com/in/jenovi-dandou" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">LinkedIn</a>
-        <a href="mailto:dandoujenovi@gmail.com">E-mail</a>
-        <button class="footer-legal mono" id="legal-open" type="button" data-i18n="footer.legal">Mentions légales</button>
-        <button class="to-top mono" id="to-top" type="button" aria-label="Revenir en haut">↑ <span data-i18n="footer.top">haut</span></button>
-      </div>
-    </div>
-    <p class="footer-copy mono">© <span id="year">2026</span> DANDOU Jenovi <span class="dim">·</span> <span data-i18n="footer.rights">Tous droits réservés</span></p>
-  </footer>
 
   <!-- Project modal -->
   <div class="modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
@@ -689,8 +794,8 @@
 
   <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/js/i18n.js?v=20261221-dark" defer></script>
-  <script src="assets/js/data.js?v=20261221-dark" defer></script>
-  <script src="assets/js/main.js?v=20261221-dark" defer></script>
+  <script src="assets/js/i18n.js?v=20261221-orange" defer></script>
+  <script src="assets/js/data.js?v=20261221-orange" defer></script>
+  <script src="assets/js/main.js?v=20261221-orange" defer></script>
 </body>
 </html>

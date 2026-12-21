@@ -10,14 +10,18 @@
 
   const LAB_BASE = "https://github.com/jenov-i/sysadmin-lab/tree/main/";
 
+  const PAGES = ["home", "about", "lab", "projects", "experience", "contact"];
+  const ALIASES = { top: "home", skills: "about", journey: "experience" };
+
   const state = {
     lang: "fr",
+    page: "home",
     filter: "all",
     labCat: "all",
     labQuery: "",
     projectId: null,
     lastFocus: null,
-    typingToken: 0,
+    countersDone: false,
     toastTimer: null
   };
 
@@ -55,7 +59,21 @@
     return "fr";
   }
 
-  function applyI18n(lang, restartTyping = true) {
+  function renderAboutTags() {
+    const list = $("#about-tags");
+    if (!list) return;
+    const tags = t("about.tags");
+    const arr = Array.isArray(tags) ? tags : [];
+    list.textContent = "";
+    arr.forEach((tag) => {
+      const li = document.createElement("li");
+      li.className = "tag mono";
+      li.textContent = tag;
+      list.appendChild(li);
+    });
+  }
+
+  function applyI18n(lang) {
     state.lang = lang === "en" ? "en" : "fr";
     try { localStorage.setItem("jd-lang", state.lang); } catch (err) { /* ignore */ }
 
@@ -108,72 +126,14 @@
     }
 
     $$(".modal-close").forEach((btn) => btn.setAttribute("aria-label", t("a11y.close")));
-
-    const toTop = $("#to-top");
-    if (toTop) toTop.setAttribute("aria-label", state.lang === "fr" ? "Revenir en haut" : "Back to top");
-
     $$("[data-copy]").forEach((btn) => { btn.textContent = t("contact.copy"); });
 
+    renderAboutTags();
     renderLabChips();
     renderLabs();
     renderProjects(state.filter);
     if (state.projectId) renderModal(state.projectId, false);
-    if (restartTyping) startTyping();
   }
-
-  /* ---------- typing effect ---------- */
-
-  let typeTimer = null;
-
-  function startTyping() {
-    const target = $("#typed");
-    if (!target) return;
-
-    clearTimeout(typeTimer);
-    state.typingToken += 1;
-    const token = state.typingToken;
-    const roles = t("roles");
-    const list = Array.isArray(roles) ? roles : [String(roles)];
-
-    if (reduceMotion) {
-      target.textContent = list[0];
-      return;
-    }
-
-    let roleIndex = 0;
-    let charIndex = 0;
-    let deleting = false;
-
-    function tick() {
-      if (token !== state.typingToken) return;
-      const role = list[roleIndex % list.length];
-
-      if (!deleting) {
-        charIndex += 1;
-        target.textContent = role.slice(0, charIndex);
-        if (charIndex >= role.length) {
-          deleting = true;
-          typeTimer = setTimeout(tick, 1900);
-          return;
-        }
-        typeTimer = setTimeout(tick, 52 + Math.random() * 34);
-      } else {
-        charIndex -= 1;
-        target.textContent = role.slice(0, Math.max(charIndex, 0));
-        if (charIndex <= 0) {
-          deleting = false;
-          roleIndex += 1;
-          typeTimer = setTimeout(tick, 240);
-          return;
-        }
-        typeTimer = setTimeout(tick, 24);
-      }
-    }
-
-    target.textContent = "";
-    typeTimer = setTimeout(tick, 320);
-  }
-
 
   /* ---------- lab catalogue ---------- */
 
@@ -306,30 +266,24 @@
          </a>`
       : "";
 
+    const num = String(index + 1).padStart(3, "0");
+
     return `
-      <article class="project-card${project.featured ? " is-featured" : ""}" style="--d:${index * 55}ms">
-        <div class="project-window">
-          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="project-file mono">${esc(project.id)}.lab</span>
+      <article class="project-card${project.featured ? " is-featured" : ""}" style="--d:${(index % 6) * 45}ms">
+        <div class="project-top">
           <span class="project-cat mono">${esc(t("cat." + project.cat))}</span>
+          <span class="project-index mono">${num}</span>
         </div>
-        <div class="project-body">
-          <p class="project-meta mono">
-            <span>${esc(project.year)}</span>
-            <span class="dim">·</span>
-            <span>~/projects/${esc(project.id)}</span>
-          </p>
-          <h3>${title}</h3>
-          <p class="project-tagline">${tagline}</p>
-          <ul class="project-tags mono">${tags}</ul>
-          <div class="project-actions">
-            <button class="project-open mono" type="button" data-project="${esc(project.id)}"
-                    aria-label="${esc(t("projects.details"))} — ${title}">
-              <span>${esc(t("projects.details"))}</span>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m0 0-5-5m5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-            ${demo}
-          </div>
+        <h3>${title}</h3>
+        <p class="project-tagline">${tagline}</p>
+        <ul class="project-tags mono">${tags}</ul>
+        <div class="project-actions">
+          <button class="project-open mono" type="button" data-project="${esc(project.id)}"
+                  aria-label="${esc(t("projects.open"))} — ${title}">
+            <span>${esc(t("projects.open"))}</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m0 0-5-5m5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          ${demo}
         </div>
       </article>`;
   }
@@ -348,11 +302,11 @@
     });
 
     if (!list.length) {
-      grid.innerHTML = `<p class="projects-empty mono">${esc(t("projects.empty"))}</p>`;
+      grid.innerHTML = `<p class="projects-empty grid-empty mono">${esc(t("projects.empty"))}</p>`;
       return;
     }
 
-    grid.innerHTML = list.map(cardMarkup).join("");
+    grid.innerHTML = list.map((project) => cardMarkup(project, PROJECTS.indexOf(project))).join("");
     $$("[data-project]", grid).forEach((btn) => {
       btn.addEventListener("click", () => openProject(btn.getAttribute("data-project")));
     });
@@ -404,7 +358,7 @@
       </div>`;
 
     if (animate) {
-      const panel = $(".modal-panel");
+      const panel = $("#project-modal .modal-panel");
       if (panel) panel.scrollTop = 0;
     }
   }
@@ -418,10 +372,9 @@
     renderModal(id);
 
     modal.hidden = false;
-    document.body.classList.add("modal-open");
     requestAnimationFrame(() => modal.classList.add("is-open"));
 
-    const closeBtn = $(".modal-close");
+    const closeBtn = $(".modal-close", modal);
     if (closeBtn) setTimeout(() => closeBtn.focus(), 60);
   }
 
@@ -430,7 +383,6 @@
     if (!modal || modal.hidden) return;
 
     modal.classList.remove("is-open");
-    document.body.classList.remove("modal-open");
     state.projectId = null;
 
     const finish = () => {
@@ -447,153 +399,185 @@
 
   /* ---------- counters ---------- */
 
-  function initCounters() {
+  function runCounters() {
+    if (state.countersDone) return;
     const stats = $("#stats");
     if (!stats) return;
+    state.countersDone = true;
 
-    const run = () => {
-      $$("[data-count]", stats).forEach((el) => {
-        const target = Number(el.getAttribute("data-count")) || 0;
-        const duration = 1300;
-        const start = performance.now();
-
-        function frame(now) {
-          const progress = Math.min((now - start) / duration, 1);
-          const eased = 1 - Math.pow(1 - progress, 3);
-          el.textContent = String(Math.round(target * eased));
-          if (progress < 1) requestAnimationFrame(frame);
-          else el.textContent = String(target);
-        }
-
-        if (reduceMotion) el.textContent = String(target);
-        else requestAnimationFrame(frame);
-      });
-    };
-
-    if (reduceMotion || !("IntersectionObserver" in window)) {
-      run();
-      return;
-    }
-
-    const observer = new IntersectionObserver((entries, obs) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          run();
-          obs.disconnect();
-        }
-      });
-    }, { threshold: 0.4 });
-
-    observer.observe(stats);
-  }
-
-  /* ---------- reveal ---------- */
-
-  function initReveal() {
-    const items = $$(".reveal");
-    if (!items.length) return;
-
-    if (reduceMotion || !("IntersectionObserver" in window)) {
-      items.forEach((el) => el.classList.add("is-visible"));
-      return;
-    }
-
-    const observer = new IntersectionObserver((entries, obs) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          obs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
-
-    items.forEach((el, index) => {
-      if (el.parentElement) {
-        const siblings = $$(":scope > .reveal", el.parentElement);
-        const rank = siblings.indexOf(el);
-        el.style.transitionDelay = `${(rank > 0 ? rank : index % 3) * 70}ms`;
+    $$("[data-count]", stats).forEach((el) => {
+      const target = Number(el.getAttribute("data-count")) || 0;
+      if (reduceMotion) {
+        el.textContent = String(target);
+        return;
       }
-      observer.observe(el);
+      const duration = 1200;
+      const start = performance.now();
+
+      function frame(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = String(Math.round(target * eased));
+        if (progress < 1) requestAnimationFrame(frame);
+        else el.textContent = String(target);
+      }
+
+      requestAnimationFrame(frame);
     });
   }
 
-  /* ---------- navigation ---------- */
+  /* ---------- navigation & router ---------- */
 
-  function initNav() {
-    const header = $("#site-header");
-    const bar = $("#scroll-bar");
+  function closeMenu() {
     const nav = $("#nav");
     const toggle = $("#menu-toggle");
+    if (!nav || !toggle || !nav.classList.contains("is-open")) return;
+    nav.classList.remove("is-open");
+    toggle.classList.remove("is-open");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", t("a11y.menu"));
+  }
 
-    const onScroll = () => {
-      const top = window.scrollY || document.documentElement.scrollTop;
-      if (header) header.classList.toggle("is-scrolled", top > 24);
-      if (bar) {
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        bar.style.transform = `scaleX(${max > 0 ? Math.min(top / max, 1) : 0})`;
+  function initMenu() {
+    const nav = $("#nav");
+    const toggle = $("#menu-toggle");
+    if (!nav || !toggle) return;
+
+    toggle.addEventListener("click", () => {
+      const open = !nav.classList.contains("is-open");
+      nav.classList.toggle("is-open", open);
+      toggle.classList.toggle("is-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? t("a11y.menu.close") : t("a11y.menu"));
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && nav.classList.contains("is-open")) {
+        closeMenu();
+        toggle.focus();
       }
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!nav.classList.contains("is-open")) return;
+      if (event.target.closest("#nav") || event.target.closest("#menu-toggle")) return;
+      closeMenu();
+    });
+  }
+
+  function currentRoute() {
+    const raw = (location.hash || "").replace(/^#/, "");
+    const id = ALIASES[raw] || raw;
+    return PAGES.includes(id) ? id : null;
+  }
+
+  function showPage(id) {
+    if (!PAGES.includes(id)) id = "home";
+    state.page = id;
+
+    $$(".page").forEach((page) => {
+      const active = page.id === id;
+      page.classList.toggle("is-active", active);
+      page.setAttribute("aria-hidden", String(!active));
+      if ("inert" in page) page.inert = !active;
+    });
+
+    $$(".nav-link").forEach((link) => {
+      const active = link.getAttribute("href") === "#" + id;
+      link.classList.toggle("is-active", active);
+      if (active) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
+
+    const page = document.getElementById(id);
+    if (page) {
+      page.scrollTop = 0;
+      $$(".reveal", page).forEach((el, index) => {
+        if (!el.classList.contains("is-visible")) {
+          el.style.transitionDelay = `${Math.min(index * 45, 300)}ms`;
+          el.classList.add("is-visible");
+        }
+      });
+    }
+
+    if (id === "home") runCounters();
+    closeMenu();
+  }
+
+  function initRouter() {
+    const initial = currentRoute();
+    if (!initial) history.replaceState(null, "", "#home");
+    showPage(initial || "home");
+
+    window.addEventListener("hashchange", () => {
+      const id = currentRoute();
+      showPage(id || "home");
+    });
+
+    document.addEventListener("click", (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target.closest('a[href^="#"]');
+      if (!link || link.classList.contains("skip-link")) return;
+
+      const raw = link.getAttribute("href").slice(1);
+      const id = ALIASES[raw] || raw;
+      if (!PAGES.includes(id)) return;
+
+      event.preventDefault();
+      closeMenu();
+
+      if (state.page === id) {
+        const page = document.getElementById(id);
+        if (page) page.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+        if (location.hash !== "#" + id) history.replaceState(null, "", "#" + id);
+      } else {
+        location.hash = "#" + id;
+      }
+    });
+
+    $$(".skip-link").forEach((link) => {
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        const page = $(".page.is-active");
+        if (!page) return;
+        const target = page.querySelector("h1") || page;
+        if (target !== page) target.setAttribute("tabindex", "-1");
+        target.focus({ preventScroll: true });
+      });
+    });
+  }
+
+  /* ---------- terminal tabs ---------- */
+
+  function initTerminal() {
+    const tabs = $$(".term-tab");
+    if (!tabs.length) return;
+
+    const select = (name, focus = false) => {
+      tabs.forEach((tab) => {
+        const active = tab.getAttribute("data-term-tab") === name;
+        tab.classList.toggle("is-active", active);
+        tab.setAttribute("aria-selected", String(active));
+        tab.setAttribute("tabindex", active ? "0" : "-1");
+        if (active && focus) tab.focus();
+      });
+      $$(".term-panel").forEach((panel) => {
+        const active = panel.getAttribute("data-term-panel") === name;
+        panel.classList.toggle("is-active", active);
+        panel.hidden = !active;
+      });
     };
 
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-
-    if (toggle && nav) {
-      const closeMenu = () => {
-        nav.classList.remove("is-open");
-        toggle.classList.remove("is-open");
-        toggle.setAttribute("aria-expanded", "false");
-        toggle.setAttribute("aria-label", t("a11y.menu"));
-        document.body.classList.remove("nav-open");
-      };
-
-      toggle.addEventListener("click", () => {
-        const open = !nav.classList.contains("is-open");
-        nav.classList.toggle("is-open", open);
-        toggle.classList.toggle("is-open", open);
-        toggle.setAttribute("aria-expanded", String(open));
-        toggle.setAttribute("aria-label", open ? (state.lang === "fr" ? "Fermer le menu" : "Close menu") : t("a11y.menu"));
-        document.body.classList.toggle("nav-open", open);
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => select(tab.getAttribute("data-term-tab")));
+      tab.addEventListener("keydown", (event) => {
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        const i = tabs.indexOf(tab);
+        const next = tabs[(i + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length];
+        select(next.getAttribute("data-term-tab"), true);
       });
-
-      $$("a", nav).forEach((link) => {
-        link.addEventListener("click", closeMenu);
-      });
-
-      document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && nav.classList.contains("is-open")) closeMenu();
-      });
-
-      document.addEventListener("click", (event) => {
-        if (!nav.classList.contains("is-open")) return;
-        if (event.target.closest("#nav") || event.target.closest("#menu-toggle")) return;
-        closeMenu();
-      });
-    }
-
-    if ("IntersectionObserver" in window) {
-      const links = $$(".nav-link");
-      const sections = links
-        .map((link) => document.querySelector(link.getAttribute("href")))
-        .filter(Boolean);
-
-      const spy = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          links.forEach((link) => {
-            link.classList.toggle("is-active", link.getAttribute("href") === "#" + entry.target.id);
-          });
-        });
-      }, { rootMargin: "-45% 0px -50% 0px", threshold: 0 });
-
-      sections.forEach((section) => spy.observe(section));
-    }
-
-    const toTop = $("#to-top");
-    if (toTop) {
-      toTop.addEventListener("click", () => {
-        window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
-      });
-    }
+    });
   }
 
   /* ---------- contact / copy / toast ---------- */
@@ -618,6 +602,7 @@
           try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
           document.body.removeChild(area);
           toast(ok ? t("toast.copied") : t("toast.copyfail"));
+          if (ok) btn.textContent = state.lang === "fr" ? "copié ✓" : "copied ✓";
         }
         setTimeout(() => { btn.textContent = t("contact.copy"); }, 2400);
       });
@@ -671,7 +656,7 @@
     });
   }
 
-  /* ---------- project modal events ---------- */
+  /* ---------- modals ---------- */
 
   function initModal() {
     const modal = $("#project-modal");
@@ -680,15 +665,18 @@
     $$("[data-close]", modal).forEach((el) => el.addEventListener("click", closeModal));
 
     document.addEventListener("keydown", (event) => {
-      if (modal.hidden) return;
+      const legal = $("#legal-modal");
+      const open = !modal.hidden ? modal : (legal && !legal.hidden ? legal : null);
+      if (!open) return;
 
       if (event.key === "Escape") {
-        closeModal();
+        if (open === modal) closeModal();
+        else closeLegal();
         return;
       }
 
       if (event.key === "Tab") {
-        const focusables = $$('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])', modal)
+        const focusables = $$('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])', open)
           .filter((el) => el.offsetParent !== null);
         if (!focusables.length) return;
         const first = focusables[0];
@@ -705,15 +693,11 @@
     });
   }
 
-
-  /* ---------- legal modal ---------- */
-
   function openLegal() {
     const modal = $("#legal-modal");
     if (!modal) return;
     state.lastFocus = document.activeElement;
     modal.hidden = false;
-    document.body.classList.add("modal-open");
     requestAnimationFrame(() => modal.classList.add("is-open"));
     const closeBtn = $(".modal-close", modal);
     if (closeBtn) setTimeout(() => closeBtn.focus(), 60);
@@ -723,7 +707,6 @@
     const modal = $("#legal-modal");
     if (!modal || modal.hidden) return;
     modal.classList.remove("is-open");
-    document.body.classList.remove("modal-open");
     const finish = () => {
       modal.hidden = true;
       if (state.lastFocus && typeof state.lastFocus.focus === "function") {
@@ -736,14 +719,10 @@
   }
 
   function initLegal() {
-    const trigger = $("#legal-open");
     const modal = $("#legal-modal");
-    if (!trigger || !modal) return;
-    trigger.addEventListener("click", openLegal);
+    if (!modal) return;
+    $$(".legal-open").forEach((btn) => btn.addEventListener("click", openLegal));
     $$("[data-legal-close]", modal).forEach((el) => el.addEventListener("click", closeLegal));
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && !modal.hidden) closeLegal();
-    });
   }
 
   function boot() {
@@ -765,18 +744,23 @@
       });
     }
 
-    applyI18n(state.lang, false);
-    initNav();
-    initReveal();
-    initCounters();
+    $$("[data-filter-n]").forEach((el) => {
+      const key = el.getAttribute("data-filter-n");
+      const count = key === "all" ? PROJECTS.length : PROJECTS.filter((p) => p.cat === key).length;
+      el.textContent = String(count);
+    });
+
+    applyI18n(state.lang);
+    initTerminal();
+    initMenu();
+    initRouter();
     initLab();
     initContact();
     initModal();
     initLegal();
-    startTyping();
 
-    const year = $("#year");
-    if (year) year.textContent = String(new Date().getFullYear());
+    const year = String(new Date().getFullYear());
+    $$(".year").forEach((el) => { el.textContent = year; });
   }
 
   if (document.readyState === "loading") {
