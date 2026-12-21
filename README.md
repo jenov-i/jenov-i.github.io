@@ -16,7 +16,7 @@ maîtresse du héros.
 ## Aperçu
 
 - **Héros terminal** : nom `DANDOU Jenovi`, rôle typé, rendu 3D isométrique du lab
-  (`blender/hero_scene.py` → `assets/img/hero.webp`) dans un panneau de rendu,
+  (`blender/hero_scene.py` → `assets/img/hero.webp`) directement sur le fond sombre,
   et 4 chiffres clés (35 labs, 12 domaines, 180 captures, 250 journaux).
 - **Bascule FR / EN** instantanée, mémorisée dans `localStorage` (`jd-lang`).
 - **Le lab** : 6 dossiers phares illustrés + catalogue filtrable et cherchable des **35 labs**
