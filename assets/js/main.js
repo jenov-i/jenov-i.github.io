@@ -484,7 +484,6 @@
           <span class="pill">${esc(t("cat." + project.cat))}</span>
           <span class="pill">${esc(project.year)}</span>
           ${project.demo ? `<a class="pill pill-link" href="${esc(project.demo)}">↗ ${esc(t("projects.demo"))}</a>` : ""}
-          ${project.fiche ? `<a class="pill pill-link" href="${esc(project.fiche)}" target="_blank" rel="noopener noreferrer">↗ ${esc(t("projects.sheet"))}</a>` : ""}
           ${project.repo ? `<a class="pill pill-link" href="${esc(project.repo)}" target="_blank" rel="noopener noreferrer">↗ ${esc(t("projects.repo"))}</a>` : ""}
         </div>
       </div>
@@ -509,6 +508,12 @@
             ${project.stack.map((item) => `<li>${esc(item)}</li>`).join("")}
           </ul>
         </section>
+        ${project.fiche ? `<div class="modal-actions">
+          <a class="btn btn-primary btn-sm" href="${esc(project.fiche)}" target="_blank" rel="noopener noreferrer">
+            <span>${esc(t("projects.github"))}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>` : ""}
       </div>`;
 
     if (animate) {
