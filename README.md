@@ -27,8 +27,9 @@ typographie **Sora** + **JetBrains Mono** auto-hébergées. Aucune image sur la 
   publiés dans [`jenov-i/sysadmin-lab`](https://github.com/jenov-i/sysadmin-lab).
   Chaque lab ouvre une **fiche modale** (contexte, ce qui a été fait, résultat, stack)
   avec un lien vers le dépôt GitHub, suivi de la section **Méthode** (4 étapes, 2 compteurs vérifiables).
-- **Projets** : 15 projets filtrables par domaine (tous 15, sécurité 5, réseaux 3,
-  systèmes 4, dev & services 3), modale détaillée (contexte, missions, résultat, stack, liens).
+- **Projets** : 14 projets filtrables par domaine (tous 14, sécurité 5, réseaux 2,
+  systèmes 4, dev & services 3), modale détaillée (contexte, missions, résultat, stack,
+  liens vers la fiche `sysadmin-lab`, le dépôt du projet et la démo).
 - **Parcours** : 4 cartes focus, timelines Expérience / Formation, 3 cartes certifications
   avec liens vers le diplôme et le certificat PDF.
 - **Contact** : cartes e-mail / téléphone / LinkedIn / GitHub, copie en un clic avec toast,
@@ -70,7 +71,7 @@ python3 -m http.server 8000
 │   │                           # footer, responsive, reduced-motion
 │   ├── js/
 │   │   ├── i18n.js             # dictionnaire FR/EN (221 clés, parité vérifiée)
-│   │   ├── data.js             # LAB_CATS (12), LABS (35 avec fiches FR/EN), PROJECTS (15)
+│   │   ├── data.js             # LAB_CATS (12), LABS (35 avec fiches FR/EN), PROJECTS (14)
 │   │   └── main.js             # routeur par hash, onglets terminal, langue, thème, glitch,
 │   │                           # curseur, catalogue, filtres, modales, copie, formulaire, menu, compteurs
 │   ├── fonts/                  # Sora variable (100–800) + JetBrains Mono variable (400–700)
@@ -86,11 +87,6 @@ python3 -m http.server 8000
 │   └── docs/                   # diplôme et certificat PDF (preuves)
 ├── blender/
 │   └── hero_scene.py           # ancienne scène Blender (conservée, non utilisée par la page)
-├── labs/
-│   └── netcalc/                # démo autonome : CIDR + VLSM + convertisseurs
-│       ├── index.html
-│       ├── netcalc.css
-│       └── netcalc.js
 ├── .nojekyll                   # indispensable pour GitHub Pages
 └── README.md
 ```
@@ -103,7 +99,7 @@ python3 -m http.server 8000
   `bullets`, `result`, `stack`). La fiche modale affiche ces champs et propose le lien
   `https://github.com/jenov-i/sysadmin-lab/tree/main/<slug>`.
 - `LAB_CATS` : les 12 catégories du catalogue.
-- `PROJECTS` : les 15 projets. Chaque projet suit ce schéma :
+- `PROJECTS` : les 14 projets. Chaque projet suit ce schéma :
 
 ```js
 {
@@ -116,8 +112,9 @@ python3 -m http.server 8000
   bullets: { fr: ["…"], en: ["…"] },
   result:  { fr: "…", en: "…" },
   stack: ["pfSense", "Zabbix"],
-  repo: "https://github.com/jenov-i/…", // optionnel
-  demo: "labs/netcalc/"                 // optionnel
+  repo: "https://github.com/jenov-i/…", // optionnel (dépôt du projet)
+  fiche: "https://github.com/jenov-i/sysadmin-lab/tree/main/21-projets-personnels/…", // optionnel
+  demo: "…"                             // optionnel
 }
 ```
 
@@ -158,9 +155,8 @@ Le fichier `.nojekyll` évite le traitement Jekyll et permet de servir tous les 
 
 - Aucune dépendance npm, aucun build : modifier un fichier puis pousser suffit.
 - **Après une modification**, incrémenter le numéro de version dans `index.html`
-  (`?v=…` sur `styles.css`, `i18n.js`, `data.js`, `main.js`, les favicons et `og-image.jpg`) et dans
-  `labs/netcalc/index.html` (`netcalc.css`, `netcalc.js`) pour forcer le rechargement
-  des assets chez les visiteurs.
+  (`?v=…` sur `styles.css`, `i18n.js`, `data.js`, `main.js`, les favicons et `og-image.jpg`)
+  pour forcer le rechargement des assets chez les visiteurs.
 - Polices auto-hébergées (aucune requête Google Fonts) : Sora variable + JetBrains Mono variable,
   préchargées via `<link rel="preload">`.
 - Poids mesurés au premier chargement : ~113 Ko gzip au total (HTML ~11 Ko, CSS ~8 Ko,

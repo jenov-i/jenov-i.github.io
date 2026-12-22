@@ -484,6 +484,8 @@
           <span class="pill">${esc(t("cat." + project.cat))}</span>
           <span class="pill">${esc(project.year)}</span>
           ${project.demo ? `<a class="pill pill-link" href="${esc(project.demo)}">↗ ${esc(t("projects.demo"))}</a>` : ""}
+          ${project.fiche ? `<a class="pill pill-link" href="${esc(project.fiche)}" target="_blank" rel="noopener noreferrer">↗ ${esc(t("projects.sheet"))}</a>` : ""}
+          ${project.repo ? `<a class="pill pill-link" href="${esc(project.repo)}" target="_blank" rel="noopener noreferrer">↗ ${esc(t("projects.repo"))}</a>` : ""}
         </div>
       </div>
       <div class="modal-body">

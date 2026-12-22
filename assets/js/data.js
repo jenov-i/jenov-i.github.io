@@ -1489,55 +1489,8 @@ const LABS = [
 
 const PROJECTS = [
   {
-    "id": "netcalc",
-    "year": "2026",
-    "cat": "net",
-    "featured": true,
-    "demo": "labs/netcalc/",
-    "title": {
-      "fr": "NetCalc — calculateur CIDR & planificateur VLSM",
-      "en": "NetCalc — CIDR calculator & VLSM planner"
-    },
-    "tagline": {
-      "fr": "Un outil réseau complet, exécuté entièrement dans le navigateur.",
-      "en": "A complete network tool, running entirely in the browser."
-    },
-    "context": {
-      "fr": "Préparer un plan d’adressage à la main est lent et source d’erreurs. NetCalc réunit un calculateur CIDR, un planificateur VLSM et un convertisseur de masques dans une interface unique, sans serveur ni dépendance.",
-      "en": "Preparing an addressing plan by hand is slow and error-prone. NetCalc brings a CIDR calculator, a VLSM planner and a mask converter into a single interface, with no server and no dependency."
-    },
-    "bullets": {
-      "fr": [
-        "Calculateur CIDR : adresse réseau, broadcast, masque, wildcard, plage utile et nombre d’hôtes.",
-        "Décomposition binaire de l’adresse et du masque, avec distinction visuelle des bits réseau et hôte.",
-        "Planificateur VLSM : tri décroissant des besoins, blocs alignés et contrôle du débordement.",
-        "Détection du type d’adresse (privée, publique, loopback, CGNAT, multicast…) et cas particuliers /31 et /32.",
-        "Convertisseur masque ↔ préfixe et formats décimaux, hexadécimaux et binaires d’une IPv4.",
-        "Copie du rapport CIDR et export CSV du plan d’adressage, interface bilingue FR/EN."
-      ],
-      "en": [
-        "CIDR calculator: network address, broadcast, mask, wildcard, usable range and host count.",
-        "Binary breakdown of address and mask, with network and host bits visually distinguished.",
-        "VLSM planner: largest-first sorting, aligned blocks and overflow checks.",
-        "Address type detection (private, public, loopback, CGNAT, multicast…) plus /31 and /32 edge cases.",
-        "Mask ↔ prefix converter and decimal, hexadecimal and binary IPv4 formats.",
-        "Copy the CIDR report and export the addressing plan as CSV, with a bilingual FR/EN UI."
-      ]
-    },
-    "result": {
-      "fr": "Outil autonome et testé : un plan VLSM de six sous-réseaux est calculé et exporté en un clic, sans donner d’adresse de chevauchement.",
-      "en": "Standalone, tested tool: a six-subnet VLSM plan is computed and exported in one click, with no overlapping addresses."
-    },
-    "stack": [
-      "JavaScript",
-      "HTML",
-      "CSS",
-      "IPv4",
-      "VLSM"
-    ]
-  },
-  {
     "id": "loba",
+    "fiche": "https://github.com/jenov-i/sysadmin-lab/tree/main/21-projets-personnels/01-loba-messagerie-instantanee-auto-hebergee",
     "year": "2026",
     "cat": "dev",
     "title": {
@@ -1581,6 +1534,7 @@ const PROJECTS = [
   },
   {
     "id": "pme-soc",
+    "fiche": "https://github.com/jenov-i/sysadmin-lab/tree/main/21-projets-personnels/02-architecture-reseau-securisee-pme",
     "year": "2026",
     "cat": "sec",
     "featured": true,
@@ -1628,6 +1582,7 @@ const PROJECTS = [
   },
   {
     "id": "ad-multisite",
+    "fiche": "https://github.com/jenov-i/sysadmin-lab/tree/main/21-projets-personnels/03-active-directory-multisites-brazzaville-ouesso",
     "year": "2026",
     "cat": "sys",
     "featured": true,
@@ -1677,6 +1632,7 @@ const PROJECTS = [
   },
   {
     "id": "zabbix",
+    "fiche": "https://github.com/jenov-i/sysadmin-lab/tree/main/21-projets-personnels/04-supervision-zabbix-multisites",
     "year": "2026",
     "cat": "sec",
     "featured": false,
@@ -1722,6 +1678,7 @@ const PROJECTS = [
   },
   {
     "id": "ldap-radius",
+    "fiche": "https://github.com/jenov-i/sysadmin-lab/tree/main/21-projets-personnels/05-authentification-ldap-radius-wifi-802-1x",
     "year": "2025",
     "cat": "sec",
     "featured": true,
@@ -1768,6 +1725,7 @@ const PROJECTS = [
   },
   {
     "id": "bacula",
+    "fiche": "https://github.com/jenov-i/sysadmin-lab/tree/main/21-projets-personnels/06-sauvegarde-restauration-bacula-nas",
     "year": "2025",
     "cat": "sys",
     "featured": true,
@@ -1813,6 +1771,7 @@ const PROJECTS = [
   },
   {
     "id": "nagios",
+    "fiche": "https://github.com/jenov-i/sysadmin-lab/tree/main/21-projets-personnels/07-supervision-nagios-core-telegram",
     "year": "2026",
     "cat": "sec",
     "featured": false,
@@ -1857,6 +1816,7 @@ const PROJECTS = [
   },
   {
     "id": "postfix",
+    "fiche": "https://github.com/jenov-i/sysadmin-lab/tree/main/21-projets-personnels/08-serveur-messagerie-postfix-dovecot",
     "year": "2026",
     "cat": "sys",
     "featured": false,
@@ -1903,6 +1863,7 @@ const PROJECTS = [
   },
   {
     "id": "voip",
+    "fiche": "https://github.com/jenov-i/sysadmin-lab/tree/main/21-projets-personnels/09-telephonie-ip-kamailio-asterisk-linphone",
     "year": "2026",
     "cat": "net",
     "featured": false,
@@ -1946,6 +1907,7 @@ const PROJECTS = [
   },
   {
     "id": "novnc",
+    "fiche": "https://github.com/jenov-i/sysadmin-lab/tree/main/21-projets-personnels/10-libreoffice-streame-dans-le-navigateur-novnc",
     "year": "2026",
     "cat": "sys",
     "featured": false,
@@ -1989,6 +1951,7 @@ const PROJECTS = [
   },
   {
     "id": "dvwa",
+    "fiche": "https://github.com/jenov-i/sysadmin-lab/tree/main/21-projets-personnels/11-securite-web-dvwa-attaques-et-remediation",
     "year": "2026",
     "cat": "sec",
     "featured": false,
@@ -2032,6 +1995,7 @@ const PROJECTS = [
   },
   {
     "id": "api-rest",
+    "fiche": "https://github.com/jenov-i/sysadmin-lab/tree/main/21-projets-personnels/12-api-rest-nodejs-mongodb-documentee",
     "year": "2026",
     "cat": "dev",
     "featured": false,
@@ -2076,6 +2040,7 @@ const PROJECTS = [
   },
   {
     "id": "network-labs",
+    "fiche": "https://github.com/jenov-i/sysadmin-lab/tree/main/21-projets-personnels/13-labs-reseau-ospf-acl-vpn-ipsec",
     "year": "2026",
     "cat": "net",
     "featured": false,
@@ -2119,6 +2084,7 @@ const PROJECTS = [
   },
   {
     "id": "ollama",
+    "fiche": "https://github.com/jenov-i/sysadmin-lab/tree/main/21-projets-personnels/14-assistant-ia-local-ollama",
     "year": "2026",
     "cat": "dev",
     "featured": false,
