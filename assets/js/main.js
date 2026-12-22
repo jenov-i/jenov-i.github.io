@@ -196,9 +196,15 @@
 
   function refreshGlitch() {
     $$(GLITCH_SELECTOR).forEach((title) => {
-      if (title.children.length) return;
       title.classList.add("glitch-title");
       title.setAttribute("data-text", title.textContent);
+
+      if (!title.querySelector(":scope > .glitch-scan")) {
+        const scan = document.createElement("span");
+        scan.className = "glitch-scan";
+        scan.setAttribute("aria-hidden", "true");
+        title.appendChild(scan);
+      }
     });
   }
 
