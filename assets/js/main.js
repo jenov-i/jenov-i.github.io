@@ -21,6 +21,7 @@
     labCat: "all",
     labQuery: "",
     projectId: null,
+    labSlug: null,
     lastFocus: null,
     countersDone: false,
     toastTimer: null
@@ -134,8 +135,9 @@
     renderLabs();
     renderProjects(state.filter);
     if (state.projectId) renderModal(state.projectId, false);
+    if (state.labSlug) renderLabModal(state.labSlug, false);
     syncThemeButton();
-    refreshVhs();
+    refreshGlitch();
   }
 
   /* ---------- theme ---------- */
@@ -188,36 +190,15 @@
     } catch (err) { /* ignore */ }
   }
 
-  /* ---------- VHS titles ---------- */
+  /* ---------- glitch on big orange titles ---------- */
 
-  const VHS_SELECTOR = ".hero-title, .page-title, .section-title";
+  const GLITCH_SELECTOR = ".hero-title .grad, .page-title .grad, .section-title .grad";
 
-  function refreshVhs() {
-    $$(VHS_SELECTOR).forEach((title) => {
-      const base = title.querySelector(":scope > .vhs-base");
-      if (!base) return;
-      $$(":scope > .vhs-layer", title).forEach((layer) => {
-        layer.innerHTML = base.innerHTML;
-      });
-    });
-  }
-
-  function initVhs() {
-    $$(VHS_SELECTOR).forEach((title) => {
-      if (title.dataset.vhsReady) return;
-      const base = document.createElement("span");
-      base.className = "vhs-base";
-      while (title.firstChild) base.appendChild(title.firstChild);
-      title.appendChild(base);
-      ["vhs-warm", "vhs-cool", "vhs-scan"].forEach((name) => {
-        const layer = document.createElement("span");
-        layer.className = "vhs-layer " + name;
-        layer.setAttribute("aria-hidden", "true");
-        layer.innerHTML = base.innerHTML;
-        title.appendChild(layer);
-      });
-      title.classList.add("vhs-title");
-      title.dataset.vhsReady = "1";
+  function refreshGlitch() {
+    $$(GLITCH_SELECTOR).forEach((title) => {
+      if (title.children.length) return;
+      title.classList.add("glitch-title");
+      title.setAttribute("data-text", title.textContent);
     });
   }
 
@@ -345,12 +326,13 @@
       const li = document.createElement("li");
       li.className = "lab-row";
 
-      const link = document.createElement("a");
+      const title = lab.title[state.lang] || lab.title.fr;
+      const link = document.createElement("button");
+      link.type = "button";
       link.className = "lab-link";
-      link.href = LAB_BASE + lab.slug;
-      link.target = "_blank";
-      link.rel = "noopener";
-      link.textContent = lab.title[state.lang] || lab.title.fr;
+      link.setAttribute("data-lab", lab.slug);
+      link.setAttribute("aria-label", title + " — " + t("lab.open"));
+      link.textContent = title;
 
       const meta = document.createElement("span");
       meta.className = "lab-meta mono";
@@ -362,7 +344,7 @@
       const arrow = document.createElement("span");
       arrow.className = "lab-arrow mono";
       arrow.setAttribute("aria-hidden", "true");
-      arrow.textContent = "↗";
+      arrow.textContent = "→";
 
       li.append(link, meta, arrow);
       frag.appendChild(li);
@@ -402,6 +384,15 @@
           state.labQuery = search.value || "";
           renderLabs();
         }, 80);
+      });
+    }
+
+    const list = $("#lab-list");
+    if (list) {
+      list.addEventListener("click", (event) => {
+        const btn = event.target.closest("[data-lab]");
+        if (!btn) return;
+        openLab(btn.getAttribute("data-lab"));
       });
     }
   }
@@ -518,13 +509,89 @@
     }
   }
 
+  function renderLabModal(slug, animate = true) {
+    const lab = LABS.find((item) => item.slug === slug);
+    const content = $("#modal-content");
+    if (!lab || !content) return;
+
+    const lang = state.lang;
+    const title = esc(lab.title[lang] || lab.title.fr);
+    const tagline = esc((lab.tagline && (lab.tagline[lang] || lab.tagline.fr)) || "");
+    const context = esc((lab.context && (lab.context[lang] || lab.context.fr)) || "");
+    const result = esc((lab.result && (lab.result[lang] || lab.result.fr)) || "");
+    const bullets = (lab.bullets && (lab.bullets[lang] || lab.bullets.fr)) || [];
+    const stack = lab.stack || [];
+
+    content.innerHTML = `
+      <div class="modal-head">
+        <p class="modal-kicker mono">~/sysadmin-lab/${esc(lab.slug)} <span class="dim">·</span> ${esc(lab.date)}</p>
+        <h2 id="modal-title">${title}</h2>
+        ${tagline ? `<p class="modal-tagline">${tagline}</p>` : ""}
+        <div class="modal-meta mono">
+          <span class="pill">${esc(labCatLabel(lab.cat))}</span>
+          ${lab.level ? `<span class="pill">${esc(t("level." + lab.level))}</span>` : ""}
+          <span class="pill">${esc(lab.date)}</span>
+        </div>
+      </div>
+      <div class="modal-body">
+        ${context ? `<section>
+          <h3 class="mono"><span class="bracket">[</span> ${esc(t("modal.context"))} <span class="bracket">]</span></h3>
+          <p>${context}</p>
+        </section>` : ""}
+        ${bullets.length ? `<section>
+          <h3 class="mono"><span class="bracket">[</span> ${esc(t("modal.missions"))} <span class="bracket">]</span></h3>
+          <ul class="bullets">
+            ${bullets.map((b) => `<li>${esc(b)}</li>`).join("")}
+          </ul>
+        </section>` : ""}
+        ${result ? `<section>
+          <h3 class="mono"><span class="bracket">[</span> ${esc(t("modal.result"))} <span class="bracket">]</span></h3>
+          <p class="modal-result">${result}</p>
+        </section>` : ""}
+        ${stack.length ? `<section>
+          <h3 class="mono"><span class="bracket">[</span> ${esc(t("modal.stack"))} <span class="bracket">]</span></h3>
+          <ul class="chips">
+            ${stack.map((item) => `<li>${esc(item)}</li>`).join("")}
+          </ul>
+        </section>` : ""}
+        <div class="modal-actions">
+          <a class="btn btn-primary btn-sm" href="${esc(LAB_BASE + lab.slug)}" target="_blank" rel="noopener noreferrer">
+            <span>${esc(t("modal.github"))}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>`;
+
+    if (animate) {
+      const panel = $("#project-modal .modal-panel");
+      if (panel) panel.scrollTop = 0;
+    }
+  }
+
   function openProject(id) {
     const modal = $("#project-modal");
     if (!modal) return;
 
+    state.labSlug = null;
     state.projectId = id;
     state.lastFocus = document.activeElement;
     renderModal(id);
+
+    modal.hidden = false;
+    requestAnimationFrame(() => modal.classList.add("is-open"));
+
+    const closeBtn = $(".modal-close", modal);
+    if (closeBtn) setTimeout(() => closeBtn.focus(), 60);
+  }
+
+  function openLab(slug) {
+    const modal = $("#project-modal");
+    if (!modal) return;
+
+    state.projectId = null;
+    state.labSlug = slug;
+    state.lastFocus = document.activeElement;
+    renderLabModal(slug);
 
     modal.hidden = false;
     requestAnimationFrame(() => modal.classList.add("is-open"));
@@ -539,6 +606,7 @@
 
     modal.classList.remove("is-open");
     state.projectId = null;
+    state.labSlug = null;
 
     const finish = () => {
       modal.hidden = true;
@@ -885,7 +953,6 @@
     state.theme = preferredTheme();
     applyTheme(state.theme, false);
     initTheme();
-    initVhs();
 
     const langBtn = $("#lang-toggle");
     if (langBtn) {

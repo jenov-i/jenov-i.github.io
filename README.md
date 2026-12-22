@@ -9,7 +9,7 @@ Interface **app sombre plein écran** organisée en pages (`#home`, `#about`, `#
 typographie **Sora** + **JetBrains Mono** auto-hébergées. Aucune image sur la page
 (hors favicon et image de partage), aucun canvas ni rendu 3D.
 
-**En ligne :** https://jenov-i.github.io
+**En ligne :** https://jenov-i.github.io/portfolio-dandou/
 
 ---
 
@@ -19,13 +19,14 @@ typographie **Sora** + **JetBrains Mono** auto-hébergées. Aucune image sur la 
   routeur par hash (`#home`, `#about`, `#lab`, `#projects`, `#experience`, `#contact` ;
   alias `#top`, `#skills`, `#journey`).
 - **Héros** : nom `DANDOU Jenovi`, ligne de rôle mono, 3 boutons, liens sociaux,
-  **terminal à onglets** (`Session lab` / `whoami.txt`) et barre de 4 chiffres clés
-  (35 labs, 12 domaines, 180 captures, 250 journaux) animés au premier affichage.
+  **terminal à onglets** (`Session lab` / `whoami.txt`) et barre de 2 chiffres clés
+  (35 labs, 12 domaines) animés au premier affichage.
 - **À propos** : parcours en deux paragraphes, tags, actions (CV, GitHub, dépôt du lab),
   4 cartes d'expertise et section **Stack technique** (5 cartes de compétences).
 - **Le lab** : catalogue filtrable (12 catégories) et cherchable des **35 labs**
-  publiés dans [`jenov-i/sysadmin-lab`](https://github.com/jenov-i/sysadmin-lab),
-  suivi de la section **Méthode** (4 étapes, 4 compteurs vérifiables).
+  publiés dans [`jenov-i/sysadmin-lab`](https://github.com/jenov-i/sysadmin-lab).
+  Chaque lab ouvre une **fiche modale** (contexte, ce qui a été fait, résultat, stack)
+  avec un lien vers le dépôt GitHub, suivi de la section **Méthode** (4 étapes, 2 compteurs vérifiables).
 - **Projets** : 15 projets filtrables par domaine (tous 15, sécurité 5, réseaux 3,
   systèmes 4, dev & services 3), modale détaillée (contexte, missions, résultat, stack, liens).
 - **Parcours** : 4 cartes focus, timelines Expérience / Formation, 3 cartes certifications
@@ -36,12 +37,14 @@ typographie **Sora** + **JetBrains Mono** auto-hébergées. Aucune image sur la 
 - **Mode clair / sombre** : bouton dans le header, thème mémorisé (`jd-theme`), sinon
   suit `prefers-color-scheme` ; script inline dans `<head>` pour éviter tout flash,
   `color-scheme` et `theme-color` mis à jour, palette papier chaud à contrastes AA.
-- **Titres VHS** : frange chromatique animée par pas (chaud / froid), scanlines clipées
-  aux glyphes ; statique et discret en `prefers-reduced-motion`.
+- **Glitch léger** : sur les grands titres orange (`.grad` des titres de héros, pages et
+  sections) uniquement, deux calques décalés et brièvement clippés ; désactivé en
+  `prefers-reduced-motion`.
 - **Curseur personnalisé** : point orange + anneau retardé, états lien / texte / clic ;
   désactivé sur tactile et en `prefers-reduced-motion`.
-- **Footer complet sur les 6 pages** : marque + tagline, colonnes Naviguer / Références /
-  Réseaux (GitHub, LinkedIn, e-mail, téléphone), ligne © + `portfolio.dandou`.
+- **Footer complet sur 5 pages** (absent de la page Contact) : marque + tagline,
+  colonnes Naviguer / Références / Réseaux (GitHub, LinkedIn, e-mail, téléphone),
+  ligne © + `portfolio.dandou`.
 - **Mentions légales & confidentialité** dans une modale accessible (aucun cookie, aucun tracker).
 - Responsive (390 → 1440), accessible (navigation clavier, focus visible, skip link,
   `aria-*`, `inert`, `prefers-reduced-motion`), SEO + Open Graph + JSON-LD `Person`,
@@ -63,12 +66,12 @@ python3 -m http.server 8000
 ├── index.html                  # les 6 pages, header, footer, modales, contenu statique (FR par défaut)
 ├── favicon.ico                 # repli favicon (16/32/48)
 ├── assets/
-│   ├── css/styles.css          # thèmes sombre/clair (variables), pages plein écran, VHS, curseur,
+│   ├── css/styles.css          # thèmes sombre/clair (variables), pages plein écran, glitch, curseur,
 │   │                           # footer, responsive, reduced-motion
 │   ├── js/
 │   │   ├── i18n.js             # dictionnaire FR/EN (221 clés, parité vérifiée)
-│   │   ├── data.js             # LAB_CATS (12), LABS (35), PROJECTS (15)
-│   │   └── main.js             # routeur par hash, onglets terminal, langue, thème, titres VHS,
+│   │   ├── data.js             # LAB_CATS (12), LABS (35 avec fiches FR/EN), PROJECTS (15)
+│   │   └── main.js             # routeur par hash, onglets terminal, langue, thème, glitch,
 │   │                           # curseur, catalogue, filtres, modales, copie, formulaire, menu, compteurs
 │   ├── fonts/                  # Sora variable (100–800) + JetBrains Mono variable (400–700)
 │   ├── img/
@@ -96,7 +99,8 @@ python3 -m http.server 8000
 
 ### Données (`assets/js/data.js`)
 
-- `LABS` : les 35 labs (`slug`, `cat`, `date`, `title: {fr, en}`). Le lien pointe vers
+- `LABS` : les 35 labs (`slug`, `cat`, `date`, `level`, `title`, `tagline`, `context`,
+  `bullets`, `result`, `stack`). La fiche modale affiche ces champs et propose le lien
   `https://github.com/jenov-i/sysadmin-lab/tree/main/<slug>`.
 - `LAB_CATS` : les 12 catégories du catalogue.
 - `PROJECTS` : les 15 projets. Chaque projet suit ce schéma :
@@ -139,7 +143,8 @@ et `data-i18n-aria` (attributs `placeholder` et `aria-label`).
 
 ## Déploiement GitHub Pages
 
-Le site est servi depuis la racine du dépôt `jenov-i/jenov-i.github.io` (branche `main`).
+Le site est servi depuis la racine du dépôt `jenov-i/portfolio-dandou` (branche `main`),
+à l’adresse https://jenov-i.github.io/portfolio-dandou/.
 
 ```bash
 git add -A
