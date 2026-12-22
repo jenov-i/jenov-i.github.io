@@ -83,7 +83,7 @@ python3 -m http.server 8000
 │   │   ├── hero.webp           # ancien rendu 3D (conservé, non référencé)
 │   │   ├── photo.jpg           # ancien portrait (conservé, non référencé)
 │   │   └── labs/               # anciennes captures de dossiers (conservées, non référencées)
-│   ├── cv/CV_Jenovi_Dandou.pdf # CV téléchargeable
+│   ├── cv/CV_Jenovi_DANDOU.pdf # CV téléchargeable
 │   └── docs/                   # diplôme et certificat PDF (preuves)
 ├── blender/
 │   └── hero_scene.py           # ancienne scène Blender (conservée, non utilisée par la page)
@@ -136,7 +136,7 @@ et `data-i18n-aria` (attributs `placeholder` et `aria-label`).
 
 ### CV
 
-- Remplacer `assets/cv/CV_Jenovi_Dandou.pdf` (même nom) pour mettre le CV à jour.
+- Remplacer `assets/cv/CV_Jenovi_DANDOU.pdf` (même nom) pour mettre le CV à jour.
 
 ## Déploiement GitHub Pages
 
