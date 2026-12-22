@@ -15,6 +15,7 @@
 
   const state = {
     lang: "fr",
+    theme: "dark",
     page: "home",
     filter: "all",
     labCat: "all",
@@ -133,6 +134,160 @@
     renderLabs();
     renderProjects(state.filter);
     if (state.projectId) renderModal(state.projectId, false);
+    syncThemeButton();
+    refreshVhs();
+  }
+
+  /* ---------- theme ---------- */
+
+  function preferredTheme() {
+    try {
+      const saved = localStorage.getItem("jd-theme");
+      if (saved === "light" || saved === "dark") return saved;
+    } catch (err) { /* storage unavailable */ }
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  }
+
+  function syncThemeButton() {
+    const btn = $("#theme-toggle");
+    if (!btn) return;
+    const label = state.theme === "light" ? t("a11y.theme.toDark") : t("a11y.theme.toLight");
+    btn.setAttribute("aria-label", label);
+    btn.setAttribute("title", label);
+  }
+
+  function applyTheme(theme, persist = true) {
+    state.theme = theme === "light" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", state.theme);
+    if (persist) {
+      try { localStorage.setItem("jd-theme", state.theme); } catch (err) { /* ignore */ }
+    }
+    const meta = $('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", state.theme === "light" ? "#faf4ee" : "#0a0705");
+    syncThemeButton();
+  }
+
+  function initTheme() {
+    const btn = $("#theme-toggle");
+    if (btn) {
+      btn.addEventListener("click", () => {
+        const next = state.theme === "light" ? "dark" : "light";
+        applyTheme(next, true);
+        toast(t(next === "light" ? "toast.theme.light" : "toast.theme.dark"));
+      });
+    }
+    try {
+      const mq = window.matchMedia("(prefers-color-scheme: light)");
+      const onChange = (event) => {
+        let saved = null;
+        try { saved = localStorage.getItem("jd-theme"); } catch (err) { /* ignore */ }
+        if (!saved) applyTheme(event.matches ? "light" : "dark", false);
+      };
+      if (typeof mq.addEventListener === "function") mq.addEventListener("change", onChange);
+      else if (typeof mq.addListener === "function") mq.addListener(onChange);
+    } catch (err) { /* ignore */ }
+  }
+
+  /* ---------- VHS titles ---------- */
+
+  const VHS_SELECTOR = ".hero-title, .page-title, .section-title";
+
+  function refreshVhs() {
+    $$(VHS_SELECTOR).forEach((title) => {
+      const base = title.querySelector(":scope > .vhs-base");
+      if (!base) return;
+      $$(":scope > .vhs-layer", title).forEach((layer) => {
+        layer.innerHTML = base.innerHTML;
+      });
+    });
+  }
+
+  function initVhs() {
+    $$(VHS_SELECTOR).forEach((title) => {
+      if (title.dataset.vhsReady) return;
+      const base = document.createElement("span");
+      base.className = "vhs-base";
+      while (title.firstChild) base.appendChild(title.firstChild);
+      title.appendChild(base);
+      ["vhs-warm", "vhs-cool", "vhs-scan"].forEach((name) => {
+        const layer = document.createElement("span");
+        layer.className = "vhs-layer " + name;
+        layer.setAttribute("aria-hidden", "true");
+        layer.innerHTML = base.innerHTML;
+        title.appendChild(layer);
+      });
+      title.classList.add("vhs-title");
+      title.dataset.vhsReady = "1";
+    });
+  }
+
+  /* ---------- custom cursor ---------- */
+
+  function initCursor() {
+    const coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+    if (coarse || reduceMotion || !document.body) return;
+
+    const root = document.documentElement;
+    const dot = document.createElement("div");
+    const ring = document.createElement("div");
+    dot.className = "cursor-dot";
+    ring.className = "cursor-ring";
+    dot.setAttribute("aria-hidden", "true");
+    ring.setAttribute("aria-hidden", "true");
+    document.body.append(ring, dot);
+
+    const INTERACTIVE = "a, button, [role='button'], input, select, textarea, label, summary, .project-card, .lab-row, .contact-card";
+    const TEXT = "input, textarea, [contenteditable='true']";
+    let x = -100, y = -100, rx = -100, ry = -100, shown = false;
+
+    const show = () => {
+      if (shown) return;
+      shown = true;
+      root.classList.add("has-cursor");
+      document.body.classList.add("cursor-visible");
+    };
+    const hide = () => {
+      shown = false;
+      root.classList.remove("has-cursor");
+      document.body.classList.remove("cursor-visible");
+    };
+
+    document.addEventListener("pointermove", (event) => {
+      if (event.pointerType && event.pointerType !== "mouse") return;
+      x = event.clientX;
+      y = event.clientY;
+      dot.style.translate = `${x}px ${y}px`;
+      if (!shown) {
+        rx = x;
+        ry = y;
+        ring.style.translate = `${rx}px ${ry}px`;
+      }
+      show();
+    }, { passive: true });
+
+    document.addEventListener("pointerover", (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const text = !!target.closest(TEXT);
+      root.classList.toggle("cursor-text", text);
+      root.classList.toggle("cursor-active", !text && !!target.closest(INTERACTIVE));
+    }, { passive: true });
+
+    document.addEventListener("pointerdown", () => root.classList.add("cursor-down"), { passive: true });
+    document.addEventListener("pointerup", () => root.classList.remove("cursor-down"), { passive: true });
+    document.documentElement.addEventListener("mouseleave", hide);
+    document.documentElement.addEventListener("mouseenter", show);
+    window.addEventListener("blur", () => {
+      hide();
+      root.classList.remove("cursor-down");
+    });
+
+    (function loop() {
+      rx += (x - rx) * 0.18;
+      ry += (y - ry) * 0.18;
+      ring.style.translate = `${rx}px ${ry}px`;
+      requestAnimationFrame(loop);
+    })();
   }
 
   /* ---------- lab catalogue ---------- */
@@ -727,6 +882,10 @@
 
   function boot() {
     state.lang = storedLang();
+    state.theme = preferredTheme();
+    applyTheme(state.theme, false);
+    initTheme();
+    initVhs();
 
     const langBtn = $("#lang-toggle");
     if (langBtn) {
@@ -751,6 +910,7 @@
     });
 
     applyI18n(state.lang);
+    initCursor();
     initTerminal();
     initMenu();
     initRouter();

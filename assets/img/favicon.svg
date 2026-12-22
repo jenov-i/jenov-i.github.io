@@ -1,13 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ffb347"/>
-      <stop offset=".55" stop-color="#ff6a1f"/>
-      <stop offset="1" stop-color="#d8430e"/>
+      <stop offset="0" stop-color="#ffc66a"/>
+      <stop offset=".55" stop-color="#ff7a28"/>
+      <stop offset="1" stop-color="#ec5216"/>
     </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".8" r=".55">
+      <stop offset="0" stop-color="#ff6a1f" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#ff6a1f" stop-opacity="0"/>
+    </radialGradient>
   </defs>
   <rect width="64" height="64" rx="14" fill="#0a0705"/>
-  <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="url(#g)" stroke-opacity=".6" stroke-width="1.5"/>
-  <text x="32" y="42" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="24" font-weight="700" fill="url(#g)" letter-spacing="-1">JD</text>
-  <circle cx="50" cy="14" r="2.5" fill="#ff6a1f"/>
+  <rect width="64" height="64" rx="14" fill="url(#glow)"/>
+  <rect x="1.25" y="1.25" width="61.5" height="61.5" rx="12.75" fill="none" stroke="url(#g)" stroke-opacity=".65" stroke-width="1.25"/>
+  <g fill="url(#g)">
+    <path d="M22.96 42.4Q19.97 42.4 18.22 40.74Q16.48 39.08 16.48 36.27H19.86Q19.86 37.76 20.69 38.6Q21.53 39.43 22.96 39.43Q24.39 39.43 25.23 38.61Q26.07 37.79 26.07 36.3V25.53H21.48V22.4H29.44V36.3Q29.44 39.14 27.7 40.77Q25.96 42.4 22.96 42.4Z"/>
+    <path d="M33.9 42.11V22.4H39.76Q41.75 22.4 43.23 23.15Q44.7 23.91 45.51 25.29Q46.32 26.66 46.32 28.55V35.92Q46.32 37.79 45.51 39.18Q44.7 40.57 43.23 41.34Q41.75 42.11 39.76 42.11ZM37.27 39H39.76Q41.21 39 42.08 38.18Q42.94 37.35 42.94 35.92V28.55Q42.94 27.15 42.08 26.33Q41.21 25.5 39.76 25.5H37.27Z"/>
+  </g>
+  <circle cx="51.5" cy="12.5" r="2.25" fill="#ff7a28"/>
 </svg>

@@ -7,8 +7,20 @@
   <meta name="description" content="Portfolio de DANDOU Jenovi, technicien systèmes &amp; réseaux à Brazzaville : 35 labs documentés en administration systèmes, réseaux, cybersécurité et supervision.">
   <meta name="author" content="DANDOU Jenovi">
   <meta name="theme-color" content="#0a0705">
-  <meta name="color-scheme" content="dark">
-  <script>document.documentElement.classList.add('js');</script>
+  <meta name="color-scheme" content="dark light">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      var theme = 'dark';
+      try {
+        var saved = localStorage.getItem('jd-theme');
+        if (saved === 'light' || saved === 'dark') theme = saved;
+        else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) theme = 'light';
+      } catch (err) { /* storage unavailable */ }
+      root.setAttribute('data-theme', theme);
+    })();
+  </script>
 
   <!-- Open Graph / social -->
   <meta property="og:type" content="website">
@@ -28,11 +40,13 @@
   <meta name="twitter:image" content="https://jenov-i.github.io/assets/img/og-image.jpg?v=20261221-orange">
   <link rel="canonical" href="https://jenov-i.github.io/">
 
-  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="assets/img/favicon.svg">
+  <link rel="icon" href="assets/img/favicon.svg?v=20261222-orange2" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png?v=20261222-orange2" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/img/favicon-16.png?v=20261222-orange2" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=20261222-orange2" sizes="180x180">
   <link rel="preload" href="assets/fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261221-orange">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261222-theme">
   <noscript><style>.reveal{opacity:1 !important;transform:none !important}.page{opacity:1 !important;visibility:visible !important;position:relative !important;min-height:100vh;pointer-events:auto !important}</style></noscript>
 
   <script type="application/ld+json">
@@ -77,6 +91,10 @@
       </nav>
 
       <div class="header-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Activer le mode clair" title="Activer le mode clair">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        </button>
         <button class="lang-toggle mono" id="lang-toggle" type="button" aria-label="Switch to English" title="Switch to English">
           <span class="lang-fr is-active">FR</span><span class="lang-sep">/</span><span class="lang-en">EN</span>
         </button>
@@ -194,15 +212,58 @@
           </div>
         </div>
 
-        <footer class="page-foot home-foot">
-          <p class="mono">© <span class="year">2026</span> DANDOU Jenovi</p>
-          <div class="page-foot-links mono">
-            <button class="legal-open" type="button" data-i18n="footer.legal">Mentions légales</button>
-            <a href="https://github.com/jenov-i" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a href="https://www.linkedin.com/in/jenovi-dandou" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          </div>
-        </footer>
       </div>
+
+      <footer class="site-footer">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="footer-brand-name" href="#home">portfolio<span>.dandou</span></a>
+            <p class="footer-tagline" data-i18n="footer.tagline">Technicien Systèmes &amp; Réseaux — infrastructures, supervision et cybersécurité à Brazzaville.</p>
+          </div>
+          <div class="footer-col">
+            <h2 class="footer-col-title" data-i18n="footer.nav.title">Naviguer</h2>
+            <ul class="footer-links">
+              <li><a href="#home" data-i18n="nav.home">Accueil</a></li>
+              <li><a href="#about" data-i18n="nav.about">À propos</a></li>
+              <li><a href="#lab" data-i18n="nav.lab">Le lab</a></li>
+              <li><a href="#projects" data-i18n="nav.projects">Projets</a></li>
+              <li><a href="#experience" data-i18n="nav.journey">Parcours</a></li>
+              <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2 class="footer-col-title" data-i18n="footer.cred.title">Références</h2>
+            <ul class="footer-links">
+              <li><a href="#experience" data-i18n="footer.certs">Certifications</a></li>
+              <li><a href="https://github.com/jenov-i/sysadmin-lab" target="_blank" rel="noopener noreferrer"><span data-i18n="about.lab">Dépôt sysadmin-lab</span><span aria-hidden="true">↗</span></a></li>
+              <li><a href="assets/cv/CV_Jenovi_Dandou.pdf" download="CV_Jenovi_Dandou.pdf" data-i18n="footer.cv">Télécharger le CV</a></li>
+              <li><button class="legal-open" type="button" data-i18n="footer.legal">Mentions légales</button></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2 class="footer-col-title" data-i18n="footer.connect.title">Réseaux</h2>
+            <div class="footer-socials">
+              <a class="footer-soc" href="https://github.com/jenov-i" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2.2Z" fill="currentColor"/></svg>
+              </a>
+              <a class="footer-soc" href="https://www.linkedin.com/in/jenovi-dandou" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7.5 10.5V17M7.5 7.5h.01M11.5 17v-3.5a2 2 0 0 1 4 0V17M11.5 11.5V17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </a>
+              <a class="footer-soc" href="mailto:dandoujenovi@gmail.com" aria-label="E-mail" title="E-mail">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m3.5 7 8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+              </a>
+              <a class="footer-soc" href="tel:+242065054624" aria-label="Téléphone / WhatsApp" title="Téléphone / WhatsApp" data-i18n-aria="footer.phone">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3l1.4 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.4v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+            <p class="footer-loc mono"><span class="status-dot small" aria-hidden="true"></span>Brazzaville, Congo</p>
+          </div>
+        </div>
+        <div class="footer-bottom mono">
+          <p class="footer-copy">© <span class="year">2026</span> DANDOU Jenovi · <span data-i18n="footer.rights">Tous droits réservés</span></p>
+          <p class="footer-built">portfolio<span>.dandou</span></p>
+        </div>
+      </footer>
     </section>
 
     <!-- ===================== ABOUT ===================== -->
@@ -375,15 +436,58 @@
           </div>
         </section>
 
-        <footer class="page-foot">
-          <p class="mono">© <span class="year">2026</span> DANDOU Jenovi</p>
-          <div class="page-foot-links mono">
-            <button class="legal-open" type="button" data-i18n="footer.legal">Mentions légales</button>
-            <a href="https://github.com/jenov-i" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a href="https://www.linkedin.com/in/jenovi-dandou" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          </div>
-        </footer>
       </div>
+
+      <footer class="site-footer">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="footer-brand-name" href="#home">portfolio<span>.dandou</span></a>
+            <p class="footer-tagline" data-i18n="footer.tagline">Technicien Systèmes &amp; Réseaux — infrastructures, supervision et cybersécurité à Brazzaville.</p>
+          </div>
+          <div class="footer-col">
+            <h2 class="footer-col-title" data-i18n="footer.nav.title">Naviguer</h2>
+            <ul class="footer-links">
+              <li><a href="#home" data-i18n="nav.home">Accueil</a></li>
+              <li><a href="#about" data-i18n="nav.about">À propos</a></li>
+              <li><a href="#lab" data-i18n="nav.lab">Le lab</a></li>
+              <li><a href="#projects" data-i18n="nav.projects">Projets</a></li>
+              <li><a href="#experience" data-i18n="nav.journey">Parcours</a></li>
+              <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2 class="footer-col-title" data-i18n="footer.cred.title">Références</h2>
+            <ul class="footer-links">
+              <li><a href="#experience" data-i18n="footer.certs">Certifications</a></li>
+              <li><a href="https://github.com/jenov-i/sysadmin-lab" target="_blank" rel="noopener noreferrer"><span data-i18n="about.lab">Dépôt sysadmin-lab</span><span aria-hidden="true">↗</span></a></li>
+              <li><a href="assets/cv/CV_Jenovi_Dandou.pdf" download="CV_Jenovi_Dandou.pdf" data-i18n="footer.cv">Télécharger le CV</a></li>
+              <li><button class="legal-open" type="button" data-i18n="footer.legal">Mentions légales</button></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2 class="footer-col-title" data-i18n="footer.connect.title">Réseaux</h2>
+            <div class="footer-socials">
+              <a class="footer-soc" href="https://github.com/jenov-i" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2.2Z" fill="currentColor"/></svg>
+              </a>
+              <a class="footer-soc" href="https://www.linkedin.com/in/jenovi-dandou" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7.5 10.5V17M7.5 7.5h.01M11.5 17v-3.5a2 2 0 0 1 4 0V17M11.5 11.5V17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </a>
+              <a class="footer-soc" href="mailto:dandoujenovi@gmail.com" aria-label="E-mail" title="E-mail">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m3.5 7 8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+              </a>
+              <a class="footer-soc" href="tel:+242065054624" aria-label="Téléphone / WhatsApp" title="Téléphone / WhatsApp" data-i18n-aria="footer.phone">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3l1.4 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.4v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+            <p class="footer-loc mono"><span class="status-dot small" aria-hidden="true"></span>Brazzaville, Congo</p>
+          </div>
+        </div>
+        <div class="footer-bottom mono">
+          <p class="footer-copy">© <span class="year">2026</span> DANDOU Jenovi · <span data-i18n="footer.rights">Tous droits réservés</span></p>
+          <p class="footer-built">portfolio<span>.dandou</span></p>
+        </div>
+      </footer>
     </section>
 
     <!-- ===================== LAB ===================== -->
@@ -459,15 +563,58 @@
           </div>
         </section>
 
-        <footer class="page-foot">
-          <p class="mono">© <span class="year">2026</span> DANDOU Jenovi</p>
-          <div class="page-foot-links mono">
-            <button class="legal-open" type="button" data-i18n="footer.legal">Mentions légales</button>
-            <a href="https://github.com/jenov-i" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a href="https://www.linkedin.com/in/jenovi-dandou" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          </div>
-        </footer>
       </div>
+
+      <footer class="site-footer">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="footer-brand-name" href="#home">portfolio<span>.dandou</span></a>
+            <p class="footer-tagline" data-i18n="footer.tagline">Technicien Systèmes &amp; Réseaux — infrastructures, supervision et cybersécurité à Brazzaville.</p>
+          </div>
+          <div class="footer-col">
+            <h2 class="footer-col-title" data-i18n="footer.nav.title">Naviguer</h2>
+            <ul class="footer-links">
+              <li><a href="#home" data-i18n="nav.home">Accueil</a></li>
+              <li><a href="#about" data-i18n="nav.about">À propos</a></li>
+              <li><a href="#lab" data-i18n="nav.lab">Le lab</a></li>
+              <li><a href="#projects" data-i18n="nav.projects">Projets</a></li>
+              <li><a href="#experience" data-i18n="nav.journey">Parcours</a></li>
+              <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2 class="footer-col-title" data-i18n="footer.cred.title">Références</h2>
+            <ul class="footer-links">
+              <li><a href="#experience" data-i18n="footer.certs">Certifications</a></li>
+              <li><a href="https://github.com/jenov-i/sysadmin-lab" target="_blank" rel="noopener noreferrer"><span data-i18n="about.lab">Dépôt sysadmin-lab</span><span aria-hidden="true">↗</span></a></li>
+              <li><a href="assets/cv/CV_Jenovi_Dandou.pdf" download="CV_Jenovi_Dandou.pdf" data-i18n="footer.cv">Télécharger le CV</a></li>
+              <li><button class="legal-open" type="button" data-i18n="footer.legal">Mentions légales</button></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2 class="footer-col-title" data-i18n="footer.connect.title">Réseaux</h2>
+            <div class="footer-socials">
+              <a class="footer-soc" href="https://github.com/jenov-i" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2.2Z" fill="currentColor"/></svg>
+              </a>
+              <a class="footer-soc" href="https://www.linkedin.com/in/jenovi-dandou" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7.5 10.5V17M7.5 7.5h.01M11.5 17v-3.5a2 2 0 0 1 4 0V17M11.5 11.5V17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </a>
+              <a class="footer-soc" href="mailto:dandoujenovi@gmail.com" aria-label="E-mail" title="E-mail">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m3.5 7 8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+              </a>
+              <a class="footer-soc" href="tel:+242065054624" aria-label="Téléphone / WhatsApp" title="Téléphone / WhatsApp" data-i18n-aria="footer.phone">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3l1.4 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.4v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+            <p class="footer-loc mono"><span class="status-dot small" aria-hidden="true"></span>Brazzaville, Congo</p>
+          </div>
+        </div>
+        <div class="footer-bottom mono">
+          <p class="footer-copy">© <span class="year">2026</span> DANDOU Jenovi · <span data-i18n="footer.rights">Tous droits réservés</span></p>
+          <p class="footer-built">portfolio<span>.dandou</span></p>
+        </div>
+      </footer>
     </section>
 
     <!-- ===================== PROJECTS ===================== -->
@@ -493,15 +640,58 @@
         <div class="projects-grid" id="projects-grid"></div>
         <noscript><p class="noscript">Activez JavaScript pour afficher la galerie de projets détaillée.</p></noscript>
 
-        <footer class="page-foot">
-          <p class="mono">© <span class="year">2026</span> DANDOU Jenovi</p>
-          <div class="page-foot-links mono">
-            <button class="legal-open" type="button" data-i18n="footer.legal">Mentions légales</button>
-            <a href="https://github.com/jenov-i" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a href="https://www.linkedin.com/in/jenovi-dandou" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          </div>
-        </footer>
       </div>
+
+      <footer class="site-footer">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="footer-brand-name" href="#home">portfolio<span>.dandou</span></a>
+            <p class="footer-tagline" data-i18n="footer.tagline">Technicien Systèmes &amp; Réseaux — infrastructures, supervision et cybersécurité à Brazzaville.</p>
+          </div>
+          <div class="footer-col">
+            <h2 class="footer-col-title" data-i18n="footer.nav.title">Naviguer</h2>
+            <ul class="footer-links">
+              <li><a href="#home" data-i18n="nav.home">Accueil</a></li>
+              <li><a href="#about" data-i18n="nav.about">À propos</a></li>
+              <li><a href="#lab" data-i18n="nav.lab">Le lab</a></li>
+              <li><a href="#projects" data-i18n="nav.projects">Projets</a></li>
+              <li><a href="#experience" data-i18n="nav.journey">Parcours</a></li>
+              <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2 class="footer-col-title" data-i18n="footer.cred.title">Références</h2>
+            <ul class="footer-links">
+              <li><a href="#experience" data-i18n="footer.certs">Certifications</a></li>
+              <li><a href="https://github.com/jenov-i/sysadmin-lab" target="_blank" rel="noopener noreferrer"><span data-i18n="about.lab">Dépôt sysadmin-lab</span><span aria-hidden="true">↗</span></a></li>
+              <li><a href="assets/cv/CV_Jenovi_Dandou.pdf" download="CV_Jenovi_Dandou.pdf" data-i18n="footer.cv">Télécharger le CV</a></li>
+              <li><button class="legal-open" type="button" data-i18n="footer.legal">Mentions légales</button></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2 class="footer-col-title" data-i18n="footer.connect.title">Réseaux</h2>
+            <div class="footer-socials">
+              <a class="footer-soc" href="https://github.com/jenov-i" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2.2Z" fill="currentColor"/></svg>
+              </a>
+              <a class="footer-soc" href="https://www.linkedin.com/in/jenovi-dandou" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7.5 10.5V17M7.5 7.5h.01M11.5 17v-3.5a2 2 0 0 1 4 0V17M11.5 11.5V17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </a>
+              <a class="footer-soc" href="mailto:dandoujenovi@gmail.com" aria-label="E-mail" title="E-mail">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m3.5 7 8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+              </a>
+              <a class="footer-soc" href="tel:+242065054624" aria-label="Téléphone / WhatsApp" title="Téléphone / WhatsApp" data-i18n-aria="footer.phone">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3l1.4 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.4v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+            <p class="footer-loc mono"><span class="status-dot small" aria-hidden="true"></span>Brazzaville, Congo</p>
+          </div>
+        </div>
+        <div class="footer-bottom mono">
+          <p class="footer-copy">© <span class="year">2026</span> DANDOU Jenovi · <span data-i18n="footer.rights">Tous droits réservés</span></p>
+          <p class="footer-built">portfolio<span>.dandou</span></p>
+        </div>
+      </footer>
     </section>
 
     <!-- ===================== EXPERIENCE / JOURNEY ===================== -->
@@ -631,15 +821,58 @@
           </article>
         </div>
 
-        <footer class="page-foot">
-          <p class="mono">© <span class="year">2026</span> DANDOU Jenovi</p>
-          <div class="page-foot-links mono">
-            <button class="legal-open" type="button" data-i18n="footer.legal">Mentions légales</button>
-            <a href="https://github.com/jenov-i" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a href="https://www.linkedin.com/in/jenovi-dandou" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          </div>
-        </footer>
       </div>
+
+      <footer class="site-footer">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="footer-brand-name" href="#home">portfolio<span>.dandou</span></a>
+            <p class="footer-tagline" data-i18n="footer.tagline">Technicien Systèmes &amp; Réseaux — infrastructures, supervision et cybersécurité à Brazzaville.</p>
+          </div>
+          <div class="footer-col">
+            <h2 class="footer-col-title" data-i18n="footer.nav.title">Naviguer</h2>
+            <ul class="footer-links">
+              <li><a href="#home" data-i18n="nav.home">Accueil</a></li>
+              <li><a href="#about" data-i18n="nav.about">À propos</a></li>
+              <li><a href="#lab" data-i18n="nav.lab">Le lab</a></li>
+              <li><a href="#projects" data-i18n="nav.projects">Projets</a></li>
+              <li><a href="#experience" data-i18n="nav.journey">Parcours</a></li>
+              <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2 class="footer-col-title" data-i18n="footer.cred.title">Références</h2>
+            <ul class="footer-links">
+              <li><a href="#experience" data-i18n="footer.certs">Certifications</a></li>
+              <li><a href="https://github.com/jenov-i/sysadmin-lab" target="_blank" rel="noopener noreferrer"><span data-i18n="about.lab">Dépôt sysadmin-lab</span><span aria-hidden="true">↗</span></a></li>
+              <li><a href="assets/cv/CV_Jenovi_Dandou.pdf" download="CV_Jenovi_Dandou.pdf" data-i18n="footer.cv">Télécharger le CV</a></li>
+              <li><button class="legal-open" type="button" data-i18n="footer.legal">Mentions légales</button></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2 class="footer-col-title" data-i18n="footer.connect.title">Réseaux</h2>
+            <div class="footer-socials">
+              <a class="footer-soc" href="https://github.com/jenov-i" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2.2Z" fill="currentColor"/></svg>
+              </a>
+              <a class="footer-soc" href="https://www.linkedin.com/in/jenovi-dandou" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7.5 10.5V17M7.5 7.5h.01M11.5 17v-3.5a2 2 0 0 1 4 0V17M11.5 11.5V17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </a>
+              <a class="footer-soc" href="mailto:dandoujenovi@gmail.com" aria-label="E-mail" title="E-mail">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m3.5 7 8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+              </a>
+              <a class="footer-soc" href="tel:+242065054624" aria-label="Téléphone / WhatsApp" title="Téléphone / WhatsApp" data-i18n-aria="footer.phone">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3l1.4 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.4v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+            <p class="footer-loc mono"><span class="status-dot small" aria-hidden="true"></span>Brazzaville, Congo</p>
+          </div>
+        </div>
+        <div class="footer-bottom mono">
+          <p class="footer-copy">© <span class="year">2026</span> DANDOU Jenovi · <span data-i18n="footer.rights">Tous droits réservés</span></p>
+          <p class="footer-built">portfolio<span>.dandou</span></p>
+        </div>
+      </footer>
     </section>
 
     <!-- ===================== CONTACT ===================== -->
@@ -743,15 +976,58 @@
           </div>
         </div>
 
-        <footer class="page-foot">
-          <p class="mono">© <span class="year">2026</span> DANDOU Jenovi</p>
-          <div class="page-foot-links mono">
-            <button class="legal-open" type="button" data-i18n="footer.legal">Mentions légales</button>
-            <a href="https://github.com/jenov-i" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a href="https://www.linkedin.com/in/jenovi-dandou" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          </div>
-        </footer>
       </div>
+
+      <footer class="site-footer">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="footer-brand-name" href="#home">portfolio<span>.dandou</span></a>
+            <p class="footer-tagline" data-i18n="footer.tagline">Technicien Systèmes &amp; Réseaux — infrastructures, supervision et cybersécurité à Brazzaville.</p>
+          </div>
+          <div class="footer-col">
+            <h2 class="footer-col-title" data-i18n="footer.nav.title">Naviguer</h2>
+            <ul class="footer-links">
+              <li><a href="#home" data-i18n="nav.home">Accueil</a></li>
+              <li><a href="#about" data-i18n="nav.about">À propos</a></li>
+              <li><a href="#lab" data-i18n="nav.lab">Le lab</a></li>
+              <li><a href="#projects" data-i18n="nav.projects">Projets</a></li>
+              <li><a href="#experience" data-i18n="nav.journey">Parcours</a></li>
+              <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2 class="footer-col-title" data-i18n="footer.cred.title">Références</h2>
+            <ul class="footer-links">
+              <li><a href="#experience" data-i18n="footer.certs">Certifications</a></li>
+              <li><a href="https://github.com/jenov-i/sysadmin-lab" target="_blank" rel="noopener noreferrer"><span data-i18n="about.lab">Dépôt sysadmin-lab</span><span aria-hidden="true">↗</span></a></li>
+              <li><a href="assets/cv/CV_Jenovi_Dandou.pdf" download="CV_Jenovi_Dandou.pdf" data-i18n="footer.cv">Télécharger le CV</a></li>
+              <li><button class="legal-open" type="button" data-i18n="footer.legal">Mentions légales</button></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2 class="footer-col-title" data-i18n="footer.connect.title">Réseaux</h2>
+            <div class="footer-socials">
+              <a class="footer-soc" href="https://github.com/jenov-i" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2.2Z" fill="currentColor"/></svg>
+              </a>
+              <a class="footer-soc" href="https://www.linkedin.com/in/jenovi-dandou" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7.5 10.5V17M7.5 7.5h.01M11.5 17v-3.5a2 2 0 0 1 4 0V17M11.5 11.5V17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </a>
+              <a class="footer-soc" href="mailto:dandoujenovi@gmail.com" aria-label="E-mail" title="E-mail">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m3.5 7 8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+              </a>
+              <a class="footer-soc" href="tel:+242065054624" aria-label="Téléphone / WhatsApp" title="Téléphone / WhatsApp" data-i18n-aria="footer.phone">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3l1.4 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.4v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+            <p class="footer-loc mono"><span class="status-dot small" aria-hidden="true"></span>Brazzaville, Congo</p>
+          </div>
+        </div>
+        <div class="footer-bottom mono">
+          <p class="footer-copy">© <span class="year">2026</span> DANDOU Jenovi · <span data-i18n="footer.rights">Tous droits réservés</span></p>
+          <p class="footer-built">portfolio<span>.dandou</span></p>
+        </div>
+      </footer>
     </section>
   </main>
 
@@ -794,8 +1070,8 @@
 
   <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/js/i18n.js?v=20261221-orange" defer></script>
-  <script src="assets/js/data.js?v=20261221-orange" defer></script>
-  <script src="assets/js/main.js?v=20261221-orange" defer></script>
+  <script src="assets/js/i18n.js?v=20261222-theme" defer></script>
+  <script src="assets/js/data.js?v=20261222-theme" defer></script>
+  <script src="assets/js/main.js?v=20261222-theme" defer></script>
 </body>
 </html>

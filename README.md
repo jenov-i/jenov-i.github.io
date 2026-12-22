@@ -33,9 +33,19 @@ typographie **Sora** + **JetBrains Mono** auto-hébergées. Aucune image sur la 
 - **Contact** : cartes e-mail / téléphone / LinkedIn / GitHub, copie en un clic avec toast,
   formulaire en carte (ouvre le client mail, aucun backend).
 - **Bascule FR / EN** instantanée, mémorisée dans `localStorage` (`jd-lang`).
+- **Mode clair / sombre** : bouton dans le header, thème mémorisé (`jd-theme`), sinon
+  suit `prefers-color-scheme` ; script inline dans `<head>` pour éviter tout flash,
+  `color-scheme` et `theme-color` mis à jour, palette papier chaud à contrastes AA.
+- **Titres VHS** : frange chromatique animée par pas (chaud / froid), scanlines clipées
+  aux glyphes ; statique et discret en `prefers-reduced-motion`.
+- **Curseur personnalisé** : point orange + anneau retardé, états lien / texte / clic ;
+  désactivé sur tactile et en `prefers-reduced-motion`.
+- **Footer complet sur les 6 pages** : marque + tagline, colonnes Naviguer / Références /
+  Réseaux (GitHub, LinkedIn, e-mail, téléphone), ligne © + `portfolio.dandou`.
 - **Mentions légales & confidentialité** dans une modale accessible (aucun cookie, aucun tracker).
 - Responsive (390 → 1440), accessible (navigation clavier, focus visible, skip link,
-  `aria-*`, `inert`, `prefers-reduced-motion`), SEO + Open Graph + JSON-LD `Person`.
+  `aria-*`, `inert`, `prefers-reduced-motion`), SEO + Open Graph + JSON-LD `Person`,
+  favicon orange en SVG + PNG 16/32 + `apple-touch-icon` + `favicon.ico`.
 
 ## Lancer en local
 
@@ -50,17 +60,21 @@ python3 -m http.server 8000
 
 ```
 .
-├── index.html                  # les 6 pages, header, modales, contenu statique (FR par défaut)
+├── index.html                  # les 6 pages, header, footer, modales, contenu statique (FR par défaut)
+├── favicon.ico                 # repli favicon (16/32/48)
 ├── assets/
-│   ├── css/styles.css          # thème orange sombre, pages plein écran, responsive, reduced-motion
+│   ├── css/styles.css          # thèmes sombre/clair (variables), pages plein écran, VHS, curseur,
+│   │                           # footer, responsive, reduced-motion
 │   ├── js/
-│   │   ├── i18n.js             # dictionnaire FR/EN (209 clés, parité vérifiée)
+│   │   ├── i18n.js             # dictionnaire FR/EN (221 clés, parité vérifiée)
 │   │   ├── data.js             # LAB_CATS (12), LABS (35), PROJECTS (15)
-│   │   └── main.js             # routeur par hash, onglets terminal, langue, catalogue, filtres,
-│   │                           # modales, copie, formulaire, menu mobile, compteurs
+│   │   └── main.js             # routeur par hash, onglets terminal, langue, thème, titres VHS,
+│   │                           # curseur, catalogue, filtres, modales, copie, formulaire, menu, compteurs
 │   ├── fonts/                  # Sora variable (100–800) + JetBrains Mono variable (400–700)
 │   ├── img/
-│   │   ├── favicon.svg         # favicon orange
+│   │   ├── favicon.svg         # favicon orange (tracés « JD », indépendant des polices)
+│   │   ├── favicon-32.png, favicon-16.png, favicon-256.png
+│   │   ├── apple-touch-icon.png # icône iOS 180×180
 │   │   ├── og-image.jpg        # image de partage 1200×630
 │   │   ├── hero.webp           # ancien rendu 3D (conservé, non référencé)
 │   │   ├── photo.jpg           # ancien portrait (conservé, non référencé)
@@ -139,14 +153,15 @@ Le fichier `.nojekyll` évite le traitement Jekyll et permet de servir tous les 
 
 - Aucune dépendance npm, aucun build : modifier un fichier puis pousser suffit.
 - **Après une modification**, incrémenter le numéro de version dans `index.html`
-  (`?v=…` sur `styles.css`, `i18n.js`, `data.js`, `main.js` et `og-image.jpg`) et dans
+  (`?v=…` sur `styles.css`, `i18n.js`, `data.js`, `main.js`, les favicons et `og-image.jpg`) et dans
   `labs/netcalc/index.html` (`netcalc.css`, `netcalc.js`) pour forcer le rechargement
   des assets chez les visiteurs.
 - Polices auto-hébergées (aucune requête Google Fonts) : Sora variable + JetBrains Mono variable,
   préchargées via `<link rel="preload">`.
 - Poids mesurés au premier chargement : ~113 Ko gzip au total (HTML ~11 Ko, CSS ~8 Ko,
-  JS ~28 Ko dont données et i18n, polices ~65 Ko, favicon ~0,4 Ko).
-- Aucun cookie, aucun outil de mesure d'audience : la langue est mémorisée localement.
+  JS ~28 Ko dont données et i18n, polices ~65 Ko, favicons ~2 Ko).
+- Aucun cookie, aucun outil de mesure d'audience : la langue (`jd-lang`) et le thème
+  (`jd-theme`) sont mémorisés localement.
 - Aucune image chargée par la page en dehors du favicon ; l'image Open Graph n'est
   récupérée que par les réseaux sociaux.
 
