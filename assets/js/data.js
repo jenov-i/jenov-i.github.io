@@ -1581,56 +1581,6 @@ const PROJECTS = [
     ]
   },
   {
-    "id": "ad-multisite",
-    "fiche": "https://github.com/jenov-i/sysadmin-lab/tree/main/21-projets-personnels/03-active-directory-multisites-brazzaville-ouesso",
-    "year": "2026",
-    "cat": "sys",
-    "featured": true,
-    "title": {
-      "fr": "Active Directory multi-sites — Brazzaville / Ouesso",
-      "en": "Multi-site Active Directory — Brazzaville / Ouesso"
-    },
-    "tagline": {
-      "fr": "Deux sites, un annuaire, des réplications maîtrisées.",
-      "en": "Two sites, one directory, controlled replication."
-    },
-    "context": {
-      "fr": "Déploiement Windows Server 2022 : deux sites reliés, annuaire centralisé, tolérance aux pannes et délégations documentées.",
-      "en": "Windows Server 2022 deployment: two connected sites, centralised directory, fault tolerance and documented delegations."
-    },
-    "bullets": {
-      "fr": [
-        "Installation et promotion de contrôleurs de domaine sur Windows Server 2022.",
-        "Création des sites et sous-réseaux AD, contrôle des réplications.",
-        "Mise en place de DFS pour la disponibilité des partages.",
-        "Attribution et vérification des rôles FSMO.",
-        "Automatisation de la création de comptes et groupes via PowerShell.",
-        "Documentation complète : schémas, procédures d’exploitation, plan de reprise."
-      ],
-      "en": [
-        "Installed and promoted domain controllers on Windows Server 2022.",
-        "Created AD sites and subnets, verified replication health.",
-        "Set up DFS for share availability.",
-        "Assigned and verified FSMO roles.",
-        "Automated user and group creation with PowerShell.",
-        "Full documentation: diagrams, operating procedures, recovery plan."
-      ]
-    },
-    "result": {
-      "fr": "Annuaire centralisé fonctionnel sur les deux sites, réplication validée et procédures réutilisables.",
-      "en": "Centralised directory working across both sites, replication validated and reusable procedures."
-    },
-    "stack": [
-      "Windows Server 2022",
-      "AD DS",
-      "DNS",
-      "DFS",
-      "FSMO",
-      "PowerShell",
-      "VMware"
-    ]
-  },
-  {
     "id": "zabbix",
     "fiche": "https://github.com/jenov-i/sysadmin-lab/tree/main/21-projets-personnels/04-supervision-zabbix-multisites",
     "year": "2026",
