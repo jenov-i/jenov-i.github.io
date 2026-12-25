@@ -1533,147 +1533,6 @@ const PROJECTS = [
     "repo": "https://github.com/jenov-i/loba"
   },
   {
-    "id": "pme-soc",
-    "fiche": "https://github.com/jenov-i/sysadmin-lab/tree/main/21-projets-personnels/02-architecture-reseau-securisee-pme",
-    "year": "2026",
-    "cat": "sec",
-    "featured": true,
-    "title": {
-      "fr": "Architecture réseau sécurisée pour PME",
-      "en": "Secure network architecture for an SME"
-    },
-    "tagline": {
-      "fr": "pfSense, Zabbix, Graylog, Suricata — un SOC miniature pour une PME.",
-      "en": "pfSense, Zabbix, Graylog, Suricata — a miniature SOC for an SME."
-    },
-    "context": {
-      "fr": "Lab VMware simulant une PME : segmentation, filtrage, supervision et détection d’intrusion sur une chaîne complète, du pare-feu au tableau de bord.",
-      "en": "VMware lab simulating an SME: segmentation, filtering, monitoring and intrusion detection across a complete chain, from firewall to dashboard."
-    },
-    "bullets": {
-      "fr": [
-        "Conception du plan d’adressage et segmentation VLAN (LAN, DMZ, administration).",
-        "Déploiement de pfSense en passerelle/pare-feu avec règles de filtrage et NAT.",
-        "Supervision des hôtes et services avec Zabbix (agents + SNMP).",
-        "Centralisation des logs et création de tableaux de bord dans Graylog.",
-        "Déploiement de Suricata en IDS et scénarios d’attaque pour valider la détection."
-      ],
-      "en": [
-        "Designed the IP addressing plan and VLAN segmentation (LAN, DMZ, management).",
-        "Deployed pfSense as gateway/firewall with filtering rules and NAT.",
-        "Monitored hosts and services with Zabbix (agents + SNMP).",
-        "Centralised logs and built dashboards in Graylog.",
-        "Deployed Suricata as an IDS and ran attack scenarios to validate detection."
-      ]
-    },
-    "result": {
-      "fr": "Chaîne complète opérationnelle : une attaque simulée génère une alerte Suricata, un log Graylog et une notification Zabbix.",
-      "en": "Full chain operational: a simulated attack raises a Suricata alert, a Graylog entry and a Zabbix notification."
-    },
-    "stack": [
-      "VMware",
-      "pfSense",
-      "Zabbix",
-      "Graylog",
-      "Suricata",
-      "Debian",
-      "VLAN"
-    ]
-  },
-  {
-    "id": "zabbix",
-    "fiche": "https://github.com/jenov-i/sysadmin-lab/tree/main/21-projets-personnels/04-supervision-zabbix-multisites",
-    "year": "2026",
-    "cat": "sec",
-    "featured": false,
-    "title": {
-      "fr": "Supervision Zabbix multi-sites",
-      "en": "Multi-site Zabbix monitoring"
-    },
-    "tagline": {
-      "fr": "SNMP v2c/v3, proxys distants et alertes e-mail/Telegram.",
-      "en": "SNMP v2c/v3, remote proxies and e-mail/Telegram alerts."
-    },
-    "context": {
-      "fr": "Supervision centralisée d’un parc réparti sur plusieurs sites, avec des remontées d’alertes réellement exploitables.",
-      "en": "Centralised monitoring of a fleet spread over several sites, with alerts that are actually actionable."
-    },
-    "bullets": {
-      "fr": [
-        "Installation du serveur Zabbix et de proxys pour les sites distants.",
-        "Supervision via agents et SNMP v2c/v3 (serveurs et équipements réseau).",
-        "Création de templates, triggers et dashboards par service.",
-        "Notifications e-mail et Telegram, avec tests de déclenchement.",
-        "Documentation de la procédure d’ajout d’un nouvel hôte."
-      ],
-      "en": [
-        "Installed the Zabbix server and proxies for remote sites.",
-        "Monitored via agents and SNMP v2c/v3 (servers and network equipment).",
-        "Built templates, triggers and per-service dashboards.",
-        "Configured e-mail and Telegram notifications, with trigger tests.",
-        "Documented the procedure for onboarding a new host."
-      ]
-    },
-    "result": {
-      "fr": "Vue unifiée du parc, alertes testées de bout en bout et onboarding reproductible.",
-      "en": "Unified view of the fleet, end-to-end tested alerts and repeatable onboarding."
-    },
-    "stack": [
-      "Zabbix",
-      "SNMP v2c/v3",
-      "Linux",
-      "Telegram API",
-      "VMware"
-    ]
-  },
-  {
-    "id": "ldap-radius",
-    "fiche": "https://github.com/jenov-i/sysadmin-lab/tree/main/21-projets-personnels/05-authentification-ldap-radius-wifi-802-1x",
-    "year": "2025",
-    "cat": "sec",
-    "featured": true,
-    "title": {
-      "fr": "Authentification centralisée LDAP / RADIUS & Wi-Fi 802.1X",
-      "en": "Centralised LDAP / RADIUS authentication & 802.1X Wi-Fi"
-    },
-    "tagline": {
-      "fr": "Un annuaire, un contrôle d’accès, un Wi-Fi qui ne laisse pas passer n’importe qui.",
-      "en": "One directory, one access control, a Wi-Fi network that does not let just anyone in."
-    },
-    "context": {
-      "fr": "Projet académique ESGAE : centraliser les identités et authentifier les accès Wi-Fi via 802.1X, du serveur jusqu’au poste client.",
-      "en": "ESGAE academic project: centralise identities and authenticate Wi-Fi access through 802.1X, from server to client."
-    },
-    "bullets": {
-      "fr": [
-        "Serveur Ubuntu avec OpenLDAP comme annuaire central.",
-        "FreeRADIUS connecté à l’annuaire pour l’authentification.",
-        "pfSense et switches configurés pour le VLAN d’accès et le 802.1X.",
-        "Tests d’authentification avec clients Wi-Fi et comptes de test.",
-        "Documentation de l’architecture et des procédures."
-      ],
-      "en": [
-        "Ubuntu server with OpenLDAP as the central directory.",
-        "FreeRADIUS connected to the directory for authentication.",
-        "pfSense and switches configured for the access VLAN and 802.1X.",
-        "Authentication tests with Wi-Fi clients and test accounts.",
-        "Documented the architecture and operating procedures."
-      ]
-    },
-    "result": {
-      "fr": "Authentification 802.1X validée : seuls les comptes de l’annuaire accèdent au réseau Wi-Fi.",
-      "en": "802.1X authentication validated: only directory accounts can join the Wi-Fi network."
-    },
-    "stack": [
-      "OpenLDAP",
-      "FreeRADIUS",
-      "pfSense",
-      "Ubuntu",
-      "802.1X",
-      "VMware"
-    ]
-  },
-  {
     "id": "bacula",
     "fiche": "https://github.com/jenov-i/sysadmin-lab/tree/main/21-projets-personnels/06-sauvegarde-restauration-bacula-nas",
     "year": "2025",
@@ -1730,38 +1589,39 @@ const PROJECTS = [
       "en": "Nagios Core monitoring + Telegram alerts"
     },
     "tagline": {
-      "fr": "Projet de groupe M1 : superviser, alerter, prouver.",
-      "en": "MSc group project: monitor, alert, prove."
+      "fr": "Projet de groupe M1 : 12 contrôles actifs, alertes Telegram et preuves par scénarios.",
+      "en": "MSc group project: 12 active checks, Telegram alerts and scenario-based proof."
     },
     "context": {
-      "fr": "Projet de groupe en Master 1 sur Ubuntu 24.04 : supervision d’hôtes et de services avec alertes Telegram, livré sous forme de tutoriel reproductible.",
-      "en": "MSc group project on Ubuntu 24.04: host and service monitoring with Telegram alerts, delivered as a reproducible tutorial."
+      "fr": "Projet de groupe en Master 1 sur Ubuntu Server 22.04 LTS : trois VM VMware (nagios-srv, srv-linux, pc-w10), supervision sans agent de douze contrôles et notifications Telegram, livré avec un rapport de 37 pages.",
+      "en": "MSc group project on Ubuntu Server 22.04 LTS: three VMware VMs (nagios-srv, srv-linux, pc-w10), agentless monitoring of twelve checks and Telegram notifications, delivered with a 37-page report."
     },
     "bullets": {
       "fr": [
-        "Installation et configuration de Nagios Core sur Ubuntu 24.04.",
-        "Définition d’hôtes, commandes et services personnalisés.",
-        "Intégration des notifications Telegram via bot et script.",
-        "Scénarios de panne pour valider les alertes.",
-        "Rédaction d’un rapport-tutoriel complet."
+        "Nagios Core 4.5.14 et Nagios Plugins 2.5 sur Ubuntu Server 22.04 LTS.",
+        "Douze contrôles actifs (ICMP, SSH, HTTP, HTTPS, DNS, RDP/TCP, disque, charge) avec seuils OK / WARNING / CRITICAL.",
+        "Confirmation SOFT / HARD après trois essais et alerte Telegram via l’API Bot.",
+        "Cinq scénarios de panne : arrêt d’Apache, arrêt de Bind9, latence tc netem, coupure du poste Windows.",
+        "Rapport de 37 pages avec captures, scripts et configuration."
       ],
       "en": [
-        "Installed and configured Nagios Core on Ubuntu 24.04.",
-        "Defined hosts, commands and custom services.",
-        "Integrated Telegram notifications through a bot and script.",
-        "Ran failure scenarios to validate alerts.",
-        "Wrote a complete tutorial-style report."
+        "Nagios Core 4.5.14 and Nagios Plugins 2.5 on Ubuntu Server 22.04 LTS.",
+        "Twelve active checks (ICMP, SSH, HTTP, HTTPS, DNS, RDP/TCP, disk, load) with OK / WARNING / CRITICAL thresholds.",
+        "SOFT / HARD confirmation after three attempts and Telegram alerts through the Bot API.",
+        "Five failure scenarios: Apache stopped, Bind9 stopped, tc netem latency, Windows PC down.",
+        "37-page report with screenshots, scripts and configuration."
       ]
     },
     "result": {
-      "fr": "Alertes fonctionnelles sur incidents simulés et tutoriel complet pour reproduire l’installation.",
-      "en": "Working alerts on simulated incidents and a complete tutorial to reproduce the setup."
+      "fr": "Détection, notification Telegram et rétablissement validés sur les cinq scénarios ; rapport et scripts publiés.",
+      "en": "Detection, Telegram notification and recovery validated across all five scenarios; report and scripts published."
     },
     "stack": [
       "Nagios Core",
-      "Ubuntu 24.04",
+      "Ubuntu 22.04",
       "Telegram",
-      "Bash"
+      "Bash",
+      "VMware"
     ]
   },
   {
@@ -1775,32 +1635,32 @@ const PROJECTS = [
       "en": "Postfix / Dovecot mail server"
     },
     "tagline": {
-      "fr": "SMTP, IMAP, anti-spam et antivirus — un serveur mail complet.",
-      "en": "SMTP, IMAP, anti-spam and antivirus — a complete mail server."
+      "fr": "SMTP, IMAP, anti-spam, antivirus et TLS — un serveur mail complet.",
+      "en": "SMTP, IMAP, anti-spam, antivirus and TLS — a complete mail server."
     },
     "context": {
-      "fr": "Lab de messagerie auto-hébergée : transport, stockage, filtrage et résolution DNS interne.",
-      "en": "Self-hosted mail lab: transport, storage, filtering and internal DNS resolution."
+      "fr": "TP noté de Master 1 sur Ubuntu Server 22.04 LTS : trois VM, un serveur Postfix/Dovecot complet pour lab.local, des clients Thunderbird sous Ubuntu Desktop 22.04 et Windows 10, et un rapport de 30 pages.",
+      "en": "MSc graded lab on Ubuntu Server 22.04 LTS: three VMs, a complete Postfix/Dovecot server for lab.local, Thunderbird clients on Ubuntu Desktop 22.04 and Windows 10, and a 30-page report."
     },
     "bullets": {
       "fr": [
-        "Postfix pour le SMTP et Dovecot pour IMAP/POP3.",
-        "Filtrage SpamAssassin et analyse antivirus ClamAV.",
-        "Bind9 pour la résolution interne et les enregistrements MX.",
-        "Tests d’envoi/réception et analyse des logs.",
-        "Sécurisation des accès et authentification des utilisateurs."
+        "Postfix MTA (SMTP 25, submission 587) et Dovecot MDA (IMAP/IMAPS, POP3/POP3S, LMTP).",
+        "Filtrage SpamAssassin avec spamass-milter et antivirus ClamAV (freshclam).",
+        "Chiffrement TLS par certificat auto-signé OpenSSL.",
+        "Bind9 pour lab.local : zones directe et inverse, MX, SPF et PTR.",
+        "Tests d’envoi et de réception avec Thunderbird sous Ubuntu Desktop 22.04 et Windows 10."
       ],
       "en": [
-        "Postfix for SMTP and Dovecot for IMAP/POP3.",
-        "SpamAssassin filtering and ClamAV antivirus scanning.",
-        "Bind9 for internal resolution and MX records.",
-        "Send/receive tests and log analysis.",
-        "Secured access and user authentication."
+        "Postfix MTA (SMTP 25, submission 587) and Dovecot MDA (IMAP/IMAPS, POP3/POP3S, LMTP).",
+        "SpamAssassin filtering with spamass-milter and ClamAV antivirus (freshclam).",
+        "TLS encryption with a self-signed OpenSSL certificate.",
+        "Bind9 for lab.local: forward and reverse zones, MX, SPF and PTR.",
+        "Send and receive tests with Thunderbird on Ubuntu Desktop 22.04 and Windows 10."
       ]
     },
     "result": {
-      "fr": "Messagerie opérationnelle en interne, avec filtrage anti-spam/antivirus et DNS maîtrisé.",
-      "en": "Internal mail service operational, with anti-spam/antivirus filtering and controlled DNS."
+      "fr": "Envoi, réception, chiffrement et filtrage validés entre les deux postes clients ; rapport de 30 pages publié.",
+      "en": "Sending, receiving, encryption and filtering validated between both clients; 30-page report published."
     },
     "stack": [
       "Postfix",
@@ -1808,7 +1668,8 @@ const PROJECTS = [
       "SpamAssassin",
       "ClamAV",
       "Bind9",
-      "Debian"
+      "OpenSSL",
+      "Ubuntu 22.04"
     ]
   },
   {
@@ -1822,36 +1683,40 @@ const PROJECTS = [
       "en": "IP telephony — Kamailio, Asterisk & Linphone"
     },
     "tagline": {
-      "fr": "Enregistrement SIP, appels internes et plan de numérotation.",
-      "en": "SIP registration, internal calls and dial plan."
+      "fr": "Neuf TP pour disséquer SIP, enregistrer des clients et bâtir un vrai standard IP.",
+      "en": "Nine labs to dissect SIP, register clients and build a real IP PBX."
     },
     "context": {
-      "fr": "Lab VoIP complet : proxy SIP, serveur de communications et clients logiciels sur machines virtuelles VMware.",
-      "en": "Complete VoIP lab: SIP proxy, communications server and softphones on VMware virtual machines."
+      "fr": "Guide de laboratoire VoIP/SIP avancé (TP0 à TP8) sur VMware Workstation : Linphone et Wireshark, Kamailio + MariaDB, Bind9 SRV/NAPTR/ENUM, puis Asterisk 20 LTS pour les appels, la messagerie vocale et les conférences.",
+      "en": "Advanced VoIP/SIP lab guide (TP0 to TP8) on VMware Workstation: Linphone and Wireshark, Kamailio + MariaDB, Bind9 SRV/NAPTR/ENUM, then Asterisk 20 LTS for calls, voicemail and conferences."
     },
     "bullets": {
       "fr": [
-        "Kamailio en proxy/registrar SIP et Asterisk en serveur de communication.",
-        "Configuration des extensions, du plan de numérotation et des routes.",
-        "Bind9 pour la résolution des noms de domaine SIP.",
-        "Tests d’appels entre clients Linphone et analyse des traces SIP."
+        "Appels SIP directs entre Linphone et dissection SIP/SDP/RTP/RTCP avec Wireshark.",
+        "Kamailio avec MariaDB en proxy/registrar SIP à authentification Digest.",
+        "Bind9 : zones SRV/NAPTR, ENUM et résolution des domaines SIP.",
+        "Asterisk 20 LTS en IP-PBX PJSIP : dialplan, messagerie vocale et conférences ConfBridge.",
+        "Calcul de bande passante par codec, seuils de qualité et guide de dépannage."
       ],
       "en": [
-        "Kamailio as SIP proxy/registrar and Asterisk as communications server.",
-        "Configured extensions, dial plan and routes.",
-        "Bind9 for SIP domain name resolution.",
-        "Tested calls between Linphone clients and analysed SIP traces."
+        "Direct SIP calls between Linphone clients and SIP/SDP/RTP/RTCP dissection with Wireshark.",
+        "Kamailio with MariaDB as a Digest-authenticated SIP proxy/registrar.",
+        "Bind9: SRV/NAPTR zones, ENUM and SIP domain resolution.",
+        "Asterisk 20 LTS as a PJSIP IP-PBX: dial plan, voicemail and ConfBridge conferences.",
+        "Per-codec bandwidth calculation, quality thresholds and troubleshooting guide."
       ]
     },
     "result": {
-      "fr": "Appels internes fonctionnels entre clients SIP, avec enregistrement et routage maîtrisés.",
-      "en": "Internal calls working between SIP clients, with controlled registration and routing."
+      "fr": "Support de TP de 49 pages publié avec ses 49 pages rendues, couvrant toute la chaîne VoIP, du poste Linphone au standard Asterisk.",
+      "en": "49-page lab guide published with all 49 page renders, covering the full VoIP chain from Linphone to the Asterisk PBX."
     },
     "stack": [
       "Kamailio",
       "Asterisk",
+      "MariaDB",
       "Bind9",
       "Linphone",
+      "Wireshark",
       "VMware"
     ]
   },
@@ -1866,37 +1731,39 @@ const PROJECTS = [
       "en": "LibreOffice streamed to the browser"
     },
     "tagline": {
-      "fr": "Docker, X11 et noVNC — une application de bureau accessible en HTTP.",
-      "en": "Docker, X11 and noVNC — a desktop application available over HTTP."
+      "fr": "Docker, Xvfb et noVNC — LibreOffice diffusé aux agents depuis un simple navigateur.",
+      "en": "Docker, Xvfb and noVNC — LibreOffice delivered to staff from a plain browser."
     },
     "context": {
-      "fr": "Répondre à un besoin de poste de travail applicatif sans installer LibreOffice sur chaque machine.",
-      "en": "Address a need for an application workspace without installing LibreOffice on every machine."
+      "fr": "Projet de Master 1 (CFI-CIRAS) : un ministère à Brazzaville exploite LibreOffice sur des centaines de postes Windows ; la suite est encapsulée dans un conteneur Docker sur un serveur Ubuntu central et diffusée via noVNC.",
+      "en": "MSc project (CFI-CIRAS): a ministry in Brazzaville runs LibreOffice on hundreds of Windows PCs; the suite is packaged in a Docker container on a central Ubuntu server and streamed through noVNC."
     },
     "bullets": {
       "fr": [
-        "Conteneur Docker avec environnement X11 virtuel.",
-        "Publication de LibreOffice via noVNC, accessible au navigateur.",
-        "Gestion des volumes, des sessions et des accès réseau.",
-        "Tests d’accès multi-clients et documentation de déploiement."
+        "Image Docker avec Xvfb, XFCE4, x11vnc et noVNC pour diffuser LibreOffice (Writer, Calc, Impress, Draw).",
+        "Aucune installation côté postes agents : accès par Chrome ou Edge.",
+        "Réseau VMware Host-Only 192.168.50.0/24, Ubuntu Server 22.04 et Docker Compose.",
+        "Pare-feu UFW, validation, dépannage et variante X11."
       ],
       "en": [
-        "Docker container with a virtual X11 environment.",
-        "Published LibreOffice through noVNC, reachable from a browser.",
-        "Managed volumes, sessions and network access.",
-        "Multi-client access tests and deployment documentation."
+        "Docker image with Xvfb, XFCE4, x11vnc and noVNC to stream LibreOffice (Writer, Calc, Impress, Draw).",
+        "Nothing installed on client PCs: access through Chrome or Edge.",
+        "VMware Host-Only network 192.168.50.0/24, Ubuntu Server 22.04 and Docker Compose.",
+        "UFW firewall, validation, troubleshooting and X11 variant."
       ]
     },
     "result": {
-      "fr": "Suite bureautique accessible depuis un simple navigateur, sans installation locale.",
-      "en": "Office suite available from any browser, with no local installation."
+      "fr": "Suite bureautique accessible depuis le navigateur des postes clients, sans installation locale ; rapport de 23 pages publié.",
+      "en": "Office suite available from client browsers with no local installation; 23-page report published."
     },
     "stack": [
       "Docker",
-      "X11",
+      "Xvfb",
+      "XFCE4",
+      "x11vnc",
       "noVNC",
       "LibreOffice",
-      "Linux"
+      "Ubuntu 22.04"
     ]
   },
   {
@@ -1910,37 +1777,38 @@ const PROJECTS = [
       "en": "Web security — attacks and remediation"
     },
     "tagline": {
-      "fr": "DVWA, OWASP ZAP : comprendre la faille pour mieux la corriger.",
-      "en": "DVWA, OWASP ZAP: understand the flaw to fix it properly."
+      "fr": "DVWA et OWASP ZAP : cinq attaques déroulées, cinq remédiations expliquées.",
+      "en": "DVWA and OWASP ZAP: five attacks walked through, five remediations explained."
     },
     "context": {
-      "fr": "Travaux pratiques offensifs et défensifs sur une application vulnérable, avec analyse automatisée et manuelle.",
-      "en": "Offensive and defensive hands-on work on a vulnerable application, with automated and manual analysis."
+      "fr": "Atelier de sécurité web sur une VM Ubuntu Server LAMP isolée : DVWA déployée puis cinq scénarios d’attaque (injection SQL, CSRF, contournement de CSP) avec leur cause racine et les correctifs attendus.",
+      "en": "Web security workshop on an isolated Ubuntu Server LAMP VM: DVWA deployed, then five attack scenarios (SQL injection, CSRF, CSP bypass) with root cause and expected fixes."
     },
     "bullets": {
       "fr": [
-        "Exploitation d’injections SQL et de failles CSRF dans DVWA.",
-        "Étude de contournement de CSP et de contrôles côté client.",
-        "Scan et analyse avec OWASP ZAP.",
-        "Rédaction des remédiations : validation, en-têtes, gestion de session."
+        "SQL Injection niveau Low puis Medium avec interception OWASP ZAP.",
+        "CSRF niveau Low puis contournement du jeton en Medium.",
+        "CSP Bypass niveau Low puis Medium.",
+        "Remédiations : requêtes préparées, jetons CSRF, vérification de l’ancien mot de passe, CSP à nonce, validation serveur."
       ],
       "en": [
-        "Exploited SQL injection and CSRF flaws in DVWA.",
-        "Studied CSP bypass and client-side control weaknesses.",
-        "Scanned and analysed with OWASP ZAP.",
-        "Wrote remediation notes: validation, headers, session handling."
+        "SQL Injection Low level, then Medium with OWASP ZAP interception.",
+        "CSRF Low level, then token bypass at Medium.",
+        "CSP Bypass Low level, then Medium.",
+        "Remediations: prepared statements, CSRF tokens, old-password check, nonce-based CSP, server-side validation."
       ]
     },
     "result": {
-      "fr": "Scénarios d’attaque reproduits et mesures de correction documentées.",
-      "en": "Attack scenarios reproduced and remediation measures documented."
+      "fr": "Guide de 5 attaques documenté avec résultats attendus, causes racines et remédiations ; 11 pages rendues publiées.",
+      "en": "Guide to 5 attacks documented with expected results, root causes and remediations; 11 page renders published."
     },
     "stack": [
       "DVWA",
       "OWASP ZAP",
-      "SQL",
-      "HTTP",
-      "Linux"
+      "PHP",
+      "MySQL",
+      "Apache",
+      "CSP"
     ]
   },
   {
@@ -1954,125 +1822,176 @@ const PROJECTS = [
       "en": "Documented Node.js / MongoDB REST API"
     },
     "tagline": {
-      "fr": "CRUD, Swagger et déploiement réel sur VM.",
-      "en": "CRUD, Swagger and real deployment on a VM."
+      "fr": "Une API bancaire REST, documentée avec Swagger et testée pour de vrai.",
+      "en": "A REST banking API, documented with Swagger and actually tested."
     },
     "context": {
-      "fr": "Construire une API complète, la documenter et la faire tourner sur une machine virtuelle, pas seulement en local.",
-      "en": "Build a complete API, document it and run it on a virtual machine — not just locally."
+      "fr": "TP noté de Master 1 sur Ubuntu Server 22.04 : administrer MongoDB 7.0, développer une API bancaire Node.js/Express avec Mongoose et la valider dans Swagger UI et en curl.",
+      "en": "MSc graded lab on Ubuntu Server 22.04: administer MongoDB 7.0, build a Node.js/Express banking API with Mongoose and validate it in Swagger UI and curl."
     },
     "bullets": {
       "fr": [
-        "API Express avec modèles Mongoose et validation des données.",
-        "Documentation Swagger exposée et testée.",
-        "Déploiement sur VM, configuration réseau et débogage des accès.",
-        "Tests des endpoints et gestion des erreurs."
+        "MongoDB 7.0 administré avec mongosh sur la base banque.",
+        "Projet Node.js/Express avec Mongoose et cinq endpoints CRUD, dont l’opération de versement.",
+        "Documentation interactive Swagger UI et tests réels des endpoints.",
+        "Rapport détaillé TP3 de 13 pages publié avec ses captures."
       ],
       "en": [
-        "Express API with Mongoose models and data validation.",
-        "Swagger documentation exposed and tested.",
-        "Deployed on a VM, configured networking and debugged access.",
-        "Tested endpoints and handled errors."
+        "MongoDB 7.0 administered with mongosh on the banque database.",
+        "Node.js/Express project with Mongoose and five CRUD endpoints, including the deposit operation.",
+        "Interactive Swagger UI documentation and real endpoint tests.",
+        "13-page detailed TP3 report published with its screenshots."
       ]
     },
     "result": {
-      "fr": "API déployée et documentée, consommable depuis un client externe.",
-      "en": "Deployed and documented API, consumable from an external client."
+      "fr": "API bancaire opérationnelle et documentée : créations, lectures, mises à jour, suppression et versement validés dans Swagger UI.",
+      "en": "Working, documented banking API: creates, reads, updates, deletion and deposit validated in Swagger UI."
     },
     "stack": [
       "Node.js",
       "Express",
-      "MongoDB",
+      "MongoDB 7.0",
       "Mongoose",
-      "Swagger",
-      "VM"
+      "Swagger UI",
+      "Ubuntu 22.04"
     ]
   },
   {
-    "id": "network-labs",
-    "fiche": "https://github.com/jenov-i/sysadmin-lab/tree/main/21-projets-personnels/13-labs-reseau-ospf-acl-vpn-ipsec",
+    "id": "graylog",
+    "fiche": "https://github.com/jenov-i/sysadmin-lab/tree/main/21-projets-personnels/15-supervision-logs-centralises-graylog-opensearch-rsyslog",
+    "year": "2025",
+    "cat": "sys",
+    "featured": false,
+    "title": {
+      "fr": "Supervision centralisée des logs — Graylog, OpenSearch & rsyslog",
+      "en": "Centralised log management — Graylog, OpenSearch & rsyslog"
+    },
+    "tagline": {
+      "fr": "Tous les journaux Linux dans une seule interface de recherche.",
+      "en": "All Linux logs in one searchable interface."
+    },
+    "context": {
+      "fr": "Mémoire ESGAE (LP-ARS 2024-2025) : collecter, router et rechercher les journaux de serveurs Linux avec Graylog 6.1, OpenSearch 2.x et rsyslog, sur deux VM Ubuntu 22.04 en réseau NAT dédié.",
+      "en": "ESGAE thesis (LP-ARS 2024-2025): collect, route and search Linux server logs with Graylog 6.1, OpenSearch 2.x and rsyslog, on two Ubuntu 22.04 VMs in a dedicated NAT network."
+    },
+    "bullets": {
+      "fr": [
+        "Deux VM Ubuntu Server 22.04 : graylog-srv (Java 17, MongoDB 6.0, OpenSearch 2.x, Graylog 6.1) et srv-test (rsyslog).",
+        "Input Syslog UDP 514, Index Set et Stream dédiés au routage des messages.",
+        "Recherches Graylog : source:srv-test, échecs d’authentification SSH et adresse source.",
+        "28 captures réelles, 8 configurations, 8 scripts Bash et 3 extraits publiés, secrets remplacés par des placeholders."
+      ],
+      "en": [
+        "Two Ubuntu Server 22.04 VMs: graylog-srv (Java 17, MongoDB 6.0, OpenSearch 2.x, Graylog 6.1) and srv-test (rsyslog).",
+        "Syslog UDP 514 input, Index Set and Stream dedicated to message routing.",
+        "Graylog searches: source:srv-test, SSH authentication failures and source address.",
+        "28 real screenshots, 8 configurations, 8 Bash scripts and 3 excerpts published, secrets replaced by placeholders."
+      ]
+    },
+    "result": {
+      "fr": "Collecte et recherche prouvées : journaux reçus en UDP 514, routés dans Linux Stream et retrouvés horodatés dans Graylog.",
+      "en": "Collection and search proven: logs received over UDP 514, routed into Linux Stream and retrieved with timestamps in Graylog."
+    },
+    "stack": [
+      "Graylog 6.1",
+      "OpenSearch 2.x",
+      "MongoDB 6.0",
+      "rsyslog",
+      "Ubuntu 22.04",
+      "VMware"
+    ]
+  },
+  {
+    "id": "graylog-multisite",
+    "fiche": "https://github.com/jenov-i/sysadmin-lab/tree/main/21-projets-personnels/16-deploiement-multisites-logs-graylog-beats-wireguard",
     "year": "2026",
     "cat": "net",
-    "featured": false,
+    "featured": true,
     "title": {
-      "fr": "Labs réseau — OSPF, ACL & VPN IPSec",
-      "en": "Network labs — OSPF, ACL & IPSec VPN"
+      "fr": "Déploiement multi-sites de logs — Graylog, Beats & WireGuard",
+      "en": "Multi-site log collection — Graylog, Beats & WireGuard"
     },
     "tagline": {
-      "fr": "PNetLab et Packet Tracer pour simuler avant de déployer.",
-      "en": "PNetLab and Packet Tracer to simulate before deploying."
+      "fr": "Trois sites, un tunnel WireGuard, des journaux Linux et Windows au même endroit.",
+      "en": "Three sites, one WireGuard tunnel, Linux and Windows logs in one place."
     },
     "context": {
-      "fr": "Série de labs pour consolider le routage, le filtrage et les tunnels site-à-site.",
-      "en": "A series of labs to strengthen routing, filtering and site-to-site tunnels."
+      "fr": "Mémoire ESGAE 2025-2026 : trois VM sur trois réseaux Host-Only, reliées par un VPN WireGuard en étoile, avec Filebeat (Linux) et Winlogbeat (Windows Server 2025) qui envoient leurs événements à Graylog.",
+      "en": "ESGAE thesis 2025-2026: three VMs on three Host-Only networks, linked by a hub-and-spoke WireGuard VPN, with Filebeat (Linux) and Winlogbeat (Windows Server 2025) shipping events to Graylog."
     },
     "bullets": {
       "fr": [
-        "Topologies multi-routeurs avec OSPF et vérification des tables de routage.",
-        "ACL pour segmenter et filtrer les flux.",
-        "Tunnels IPSec site-à-site et tests de connectivité.",
-        "Comparaison des comportements entre PNetLab et Packet Tracer."
+        "Trois VM : graylog-srv (Ubuntu 22.04), client-srv (Ubuntu 22.04) et winserv25 (Windows Server 2025).",
+        "VPN WireGuard en étoile 10.10.10.0/24 et Beats Input Graylog sur le port 5044.",
+        "Filebeat 9.3.2 pour les journaux Linux, Winlogbeat 9.3.2 pour les événements Windows.",
+        "19 captures, 10 configurations, 12 scripts et 3 extraits publiés ; Streams, dashboards et alertes décrits."
       ],
       "en": [
-        "Multi-router topologies with OSPF and routing table verification.",
-        "ACLs to segment and filter traffic.",
-        "Site-to-site IPSec tunnels and connectivity tests.",
-        "Compared behaviour between PNetLab and Packet Tracer."
+        "Three VMs: graylog-srv (Ubuntu 22.04), client-srv (Ubuntu 22.04) and winserv25 (Windows Server 2025).",
+        "Hub-and-spoke WireGuard VPN 10.10.10.0/24 and Graylog Beats Input on port 5044.",
+        "Filebeat 9.3.2 for Linux logs, Winlogbeat 9.3.2 for Windows events.",
+        "19 screenshots, 10 configurations, 12 scripts and 3 excerpts published; Streams, dashboards and alerts described."
       ]
     },
     "result": {
-      "fr": "Topologies fonctionnelles documentées, avec captures et vérifications de convergence.",
-      "en": "Documented working topologies, with captures and convergence checks."
+      "fr": "Collecte depuis le Site A prouvée à travers WireGuard (Filebeat actif, 9 résultats dans Graylog) et chaîne Winlogbeat testée côté Site B.",
+      "en": "Collection from Site A proven across WireGuard (Filebeat active, 9 results in Graylog) and Winlogbeat chain tested on Site B."
     },
     "stack": [
-      "PNetLab",
-      "Cisco Packet Tracer",
-      "OSPF",
-      "ACL",
-      "IPSec"
+      "Graylog 6.1",
+      "OpenSearch 2.x",
+      "WireGuard",
+      "Filebeat",
+      "Winlogbeat",
+      "Windows Server 2025",
+      "Ubuntu 22.04"
     ]
   },
   {
-    "id": "ollama",
-    "fiche": "https://github.com/jenov-i/sysadmin-lab/tree/main/21-projets-personnels/14-assistant-ia-local-ollama",
-    "year": "2026",
-    "cat": "dev",
-    "featured": false,
+    "id": "wifi-auth",
+    "fiche": "https://github.com/jenov-i/sysadmin-lab/tree/main/21-projets-personnels/17-implmentation-authentification-pfsense-ldap-freeradius",
+    "year": "2025",
+    "cat": "sec",
+    "featured": true,
     "title": {
-      "fr": "Assistant IA local avec Ollama",
-      "en": "Local AI assistant with Ollama"
+      "fr": "Authentification Wi-Fi centralisée — pfSense, OpenLDAP & FreeRADIUS",
+      "en": "Centralised Wi-Fi authentication — pfSense, OpenLDAP & FreeRADIUS"
     },
     "tagline": {
-      "fr": "qwen2.5-coder sur Debian 13, sans cloud.",
-      "en": "qwen2.5-coder on Debian 13, without the cloud."
+      "fr": "Un portail captif qui valide les comptes dans l’annuaire avant d’ouvrir Internet.",
+      "en": "A captive portal that validates directory accounts before granting Internet access."
     },
     "context": {
-      "fr": "Explorer l’IA locale : faire tourner un modèle de code sur une machine Debian et l’exposer via une interface maison.",
-      "en": "Explore local AI: run a code model on a Debian machine and expose it through a home-made interface."
+      "fr": "Mémoire de licence professionnelle (LP-ASR 2024-2025) : pfSense 2.7.2 en pare-feu, DHCP et portail captif pour les employés, FreeRADIUS 3.0 et OpenLDAP pour valider les comptes, avec deux SSID simulés sur bornes D-Link DWL-2600AP.",
+      "en": "Bachelor’s thesis (LP-ASR 2024-2025): pfSense 2.7.2 as firewall, DHCP and captive portal for staff, FreeRADIUS 3.0 and OpenLDAP to validate accounts, with two SSIDs simulated on D-Link DWL-2600AP access points."
     },
     "bullets": {
       "fr": [
-        "Installation d’Ollama et récupération du modèle qwen2.5-coder.",
-        "Interface HTML maison connectée à l’API locale.",
-        "Tests de génération de code et de compréhension de scripts.",
-        "Mesure des limites matérielles et des temps de réponse."
+        "pfSense 2.7.2 avec trois interfaces : WAN, LAN_EMPLOYES et LAN_INVITES.",
+        "OpenLDAP (slapd) : base dc=test,dc=local, groupes admins et employes, comptes de démonstration.",
+        "FreeRADIUS 3.0 connecté à l’annuaire par le module LDAP, client pfSense déclaré.",
+        "SSID WIFI_EMPLOYES en portail captif et WIFI_INVITES en WPA2-PSK.",
+        "21 captures assainies, 12 configurations et 12 scripts publiés, secrets masqués."
       ],
       "en": [
-        "Installed Ollama and pulled the qwen2.5-coder model.",
-        "Home-made HTML interface connected to the local API.",
-        "Tested code generation and script understanding.",
-        "Measured hardware limits and response times."
+        "pfSense 2.7.2 with three interfaces: WAN, LAN_EMPLOYES and LAN_INVITES.",
+        "OpenLDAP (slapd): dc=test,dc=local base, admins and employes groups, demo accounts.",
+        "FreeRADIUS 3.0 linked to the directory through the LDAP module, pfSense RADIUS client declared.",
+        "WIFI_EMPLOYES SSID on a captive portal, WIFI_INVITES in WPA2-PSK.",
+        "21 sanitised screenshots, 12 configurations and 12 scripts published, secrets masked."
       ]
     },
     "result": {
-      "fr": "Assistant local opérationnel, utilisable hors ligne pour des tâches de code simples.",
-      "en": "Working local assistant, usable offline for simple coding tasks."
+      "fr": "Test RADIUS/LDAP validé (Access-Accept pour employe1) et portail captif configuré ; scénarios finaux documentés comme déclarés.",
+      "en": "RADIUS/LDAP test validated (Access-Accept for employe1) and captive portal configured; final scenarios documented as declared."
     },
     "stack": [
-      "Ollama",
-      "qwen2.5-coder",
-      "Debian 13",
-      "HTML/JS"
+      "pfSense 2.7",
+      "OpenLDAP",
+      "FreeRADIUS",
+      "Ubuntu 22.04",
+      "WPA2",
+      "VMware"
     ]
   }
 ];

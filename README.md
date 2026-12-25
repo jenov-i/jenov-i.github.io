@@ -27,8 +27,8 @@ typographie **Sora** + **JetBrains Mono** auto-hébergées. Aucune image sur la 
   publiés dans [`jenov-i/sysadmin-lab`](https://github.com/jenov-i/sysadmin-lab).
   Chaque lab ouvre une **fiche modale** (contexte, ce qui a été fait, résultat, stack)
   avec un lien vers le dépôt GitHub, suivi de la section **Méthode** (4 étapes, 2 compteurs vérifiables).
-- **Projets** : 14 projets filtrables par domaine (tous 14, sécurité 5, réseaux 2,
-  systèmes 4, dev & services 3), modale détaillée (contexte, missions, résultat, stack,
+- **Projets** : 11 projets filtrables par domaine (tous 11, sécurité 3, réseaux 2,
+  systèmes 4, dev & services 2), modale détaillée (contexte, missions, résultat, stack,
   liens vers la fiche `sysadmin-lab`, le dépôt du projet et la démo).
 - **Parcours** : 4 cartes focus, timelines Expérience / Formation, 3 cartes certifications
   avec liens vers le diplôme et le certificat PDF.
@@ -71,7 +71,7 @@ python3 -m http.server 8000
 │   │                           # footer, responsive, reduced-motion
 │   ├── js/
 │   │   ├── i18n.js             # dictionnaire FR/EN (221 clés, parité vérifiée)
-│   │   ├── data.js             # LAB_CATS (12), LABS (35 avec fiches FR/EN), PROJECTS (14)
+│   │   ├── data.js             # LAB_CATS (12), LABS (35 avec fiches FR/EN), PROJECTS (11)
 │   │   └── main.js             # routeur par hash, onglets terminal, langue, thème, glitch,
 │   │                           # curseur, catalogue, filtres, modales, copie, formulaire, menu, compteurs
 │   ├── fonts/                  # Sora variable (100–800) + JetBrains Mono variable (400–700)
@@ -99,7 +99,7 @@ python3 -m http.server 8000
   `bullets`, `result`, `stack`). La fiche modale affiche ces champs et propose le lien
   `https://github.com/jenov-i/sysadmin-lab/tree/main/<slug>`.
 - `LAB_CATS` : les 12 catégories du catalogue.
-- `PROJECTS` : les 14 projets. Chaque projet suit ce schéma :
+- `PROJECTS` : les 11 projets. Chaque projet suit ce schéma :
 
 ```js
 {
